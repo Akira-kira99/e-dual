@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>E-Dual.kz</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f5f7ff;--bg2:#eef0fb;--w:#fff;
+  --bd:#e2e6f3;--bd2:#cdd3eb;
+  --bl:#4f6ef7;--bl2:#3b58e0;--bll:#eef0ff;--blm:#c5cbff;
+  --ind:#6366f1;--vi:#7c3aed;
+  --gr:#22c55e;--grl:#dcfce7;
+  --rd:#ef4444;--rdl:#fee2e2;
+  --yl:#f59e0b;--yll:#fef9c3;
+  --cy:#0ea5e9;--cyl:#e0f5ff;
+  --tx:#1a1f3c;--tx2:#4b5575;--tx3:#8b93b5;
+  --sh:0 2px 16px rgba(79,110,247,.07);
+  --sh2:0 8px 32px rgba(79,110,247,.12);
+  --sh3:0 20px 60px rgba(79,110,247,.16);
+  --r:14px;--rl:22px;--rs:10px;
+}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh}
+h1,h2,h3,h4{font-family:'Nunito',sans-serif}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:3px}
+
+/* ── LAYOUT ── */
+#LANDING{display:block}
+#DASH{display:none;width:100%;min-height:100vh}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:11px 22px;border-radius:var(--r);border:none;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:14px;cursor:pointer;transition:all .2s;text-decoration:none}
+.btn-blue{background:linear-gradient(135deg,var(--bl),var(--ind));color:#fff;box-shadow:0 4px 14px rgba(79,110,247,.3)}
+.btn-blue:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(79,110,247,.4)}
+.btn-out{background:var(--w);border:1.5px solid var(--bd2);color:var(--tx2)}
+.btn-out:hover{border-color:var(--bl);color:var(--bl)}
+.btn-green{background:var(--gr);color:#fff}
+.btn-green:hover{background:#16a34a}
+.btn-sm{padding:8px 16px;font-size:13px;border-radius:var(--rs)}
+.btn-lg{padding:14px 32px;font-size:15px}
+.btn-full{width:100%;justify-content:center;padding:13px}
+
+/* ── NAV ── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;background:rgba(255,255,255,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--bd)}
+.logo{font-family:'Nunito',sans-serif;font-size:22px;font-weight:900;color:var(--tx);cursor:pointer}
+.logo b{color:var(--bl)}
+.nav-links{display:flex;gap:32px}
+.nav-links a{font-size:14px;font-weight:700;color:var(--tx2);cursor:pointer;text-decoration:none;padding:6px 2px;position:relative;transition:color .2s}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:2.5px;background:var(--bl);border-radius:2px;transform:scaleX(0);transition:transform .25s}
+.nav-links a:hover{color:var(--bl)}
+.nav-links a:hover::after,.nav-links a.act::after{transform:scaleX(1)}
+.nav-links a.act{color:var(--bl);font-weight:800}
+.nav-r{display:flex;gap:10px}
+
+/* ── HERO ── */
+.hero{padding:110px 48px 60px;max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.hero-pill{display:inline-flex;align-items:center;gap:8px;background:var(--bll);border:1px solid var(--blm);border-radius:100px;padding:6px 16px;margin-bottom:24px;font-size:12px;font-weight:800;color:var(--bl)}
+.pdot{width:7px;height:7px;border-radius:50%;background:var(--bl);animation:blink 1.6s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.hero h1{font-size:52px;font-weight:900;line-height:1.07;letter-spacing:-1.5px;margin-bottom:20px}
+.hero h1 .hl{background:linear-gradient(135deg,var(--bl),var(--vi));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:17px;color:var(--tx2);line-height:1.75;margin-bottom:32px;max-width:480px}
+.hero-cta{display:flex;gap:12px}
+.hero-nums{display:flex;gap:28px;margin-top:36px;padding-top:28px;border-top:1px solid var(--bd)}
+.hn strong{display:block;font-size:26px;font-weight:900;color:var(--tx)}
+.hn span{font-size:12px;color:var(--tx3)}
+
+/* hero visual */
+.hv{position:relative;padding:22px 24px 18px 24px}
+.hv-card{background:var(--w);border:1.5px solid var(--bd);border-radius:var(--rl);box-shadow:var(--sh3);animation:fl 6s ease-in-out infinite}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.hv-top{background:linear-gradient(135deg,var(--bl),var(--ind));padding:18px 22px;display:flex;align-items:center;gap:12px}
+.hv-ic{width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:18px}
+.hv-top h4{color:#fff;font-size:14px;font-weight:800;margin-bottom:2px}
+.hv-top p{color:rgba(255,255,255,.65);font-size:12px}
+.hv-body{padding:16px}
+.lr{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;margin-bottom:6px;border:1.5px solid transparent;transition:all .2s}
+.lr.done{background:var(--grl)}
+.lr.cur{background:var(--bll);border-color:var(--blm)}
+.lr-i{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.lr-i.g{background:var(--gr);color:#fff}
+.lr-i.b{background:var(--bl);color:#fff}
+.lr-i.x{background:var(--bg2);color:var(--tx3)}
+.lr-nm{flex:1;font-size:12px;font-weight:700}
+.lr-tp{font-size:10px;font-weight:700;padding:2px 7px;border-radius:5px;background:var(--bg2);color:var(--tx3)}
+.hv-badge{position:absolute;background:var(--w);border:1.5px solid var(--bd);border-radius:var(--r);padding:11px 16px;font-size:13px;font-weight:800;display:flex;align-items:center;gap:8px;box-shadow:0 8px 28px rgba(79,110,247,.18);white-space:nowrap}
+.hb1{top:0px;right:0px;animation:fl 4s ease-in-out infinite .5s;z-index:10}
+.hb2{bottom:0px;left:0px;animation:fl 5s ease-in-out infinite 1s;z-index:10}
+
+/* ── SECTIONS ── */
+.sec{padding:88px 48px;max-width:1280px;margin:0 auto;scroll-margin-top:72px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:100px;background:var(--bll);border:1px solid var(--blm);font-size:11px;font-weight:800;color:var(--bl);letter-spacing:1px;text-transform:uppercase;margin-bottom:14px}
+.sec h2{font-size:38px;font-weight:900;letter-spacing:-.6px;margin-bottom:12px}
+.sec .lead{font-size:16px;color:var(--tx2);max-width:540px;line-height:1.7;margin-bottom:52px}
+
+/* PREVIEW STRIP */
+.prev-strip{background:var(--w);border-top:none;border-bottom:1px solid var(--bd);padding:60px 48px;scroll-margin-top:72px;box-shadow:0 -4px 0 0 var(--bd)}
+.prev-inner{max-width:1280px;margin:0 auto}
+.prev-hd{text-align:center;margin-bottom:40px}
+.prev-hd h2{font-size:28px;font-weight:900;margin-top:10px}
+.prev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.pcard{background:var(--bg);border:1.5px solid var(--bd);border-radius:var(--rl);overflow:hidden;box-shadow:var(--sh)}
+.pcard-h{padding:15px 18px;display:flex;align-items:center;gap:10px}
+.pcard-b{padding:14px}
+.prow{background:#fff;border:1px solid var(--bd);border-radius:9px;padding:10px 12px;margin-bottom:8px;display:flex;align-items:center;gap:9px;font-size:12px}
+.prow:last-child{margin:0}
+.pic{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.pf{padding:10px 15px;border-top:1px solid var(--bd);font-size:12px;font-weight:700}
+
+/* FEATURES */
+.fg3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.fc{background:var(--w);border:1.5px solid var(--bd);border-radius:var(--rl);padding:26px;transition:all .3s;position:relative;overflow:hidden}
+.fc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--bl),var(--ind));opacity:0;transition:opacity .3s}
+.fc:hover{transform:translateY(-4px);box-shadow:var(--sh2);border-color:var(--blm)}.fc:hover::before{opacity:1}
+.fc-ic{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px}
+.ic-b{background:var(--bll)}.ic-g{background:var(--grl)}.ic-y{background:var(--yll)}.ic-c{background:var(--cyl)}.ic-p{background:#f3e8ff}.ic-r{background:var(--rdl)}
+.fc h3{font-size:15px;font-weight:800;margin-bottom:8px}.fc p{font-size:13px;color:var(--tx2);line-height:1.6}
+
+/* SUBJECTS */
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.sj{background:var(--w);border:1.5px solid var(--bd);border-radius:var(--rl);padding:32px;cursor:pointer;transition:all .3s;position:relative;overflow:hidden}
+.sj::after{content:'';position:absolute;bottom:-70px;right:-70px;width:200px;height:200px;border-radius:50%;opacity:.05;transition:opacity .3s}
+.sj.web::after{background:var(--bl)}.sj.inf::after{background:var(--vi)}
+.sj:hover{transform:translateY(-5px)}.sj.web:hover{border-color:var(--blm);box-shadow:0 16px 50px rgba(79,110,247,.12)}.sj.inf:hover{border-color:#ddd6fe;box-shadow:0 16px 50px rgba(124,58,237,.1)}.sj:hover::after{opacity:.1}
+.sj-ic{width:58px;height:58px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:20px}
+.sj-ic.b{background:var(--bll)}.sj-ic.p{background:#f3e8ff}
+.sj h3{font-size:20px;font-weight:900;margin-bottom:9px}.sj p{font-size:14px;color:var(--tx2);line-height:1.65;margin-bottom:20px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px}
+.tag{padding:4px 10px;border-radius:7px;font-size:11px;font-weight:700}
+.tb{background:var(--bll);color:var(--bl)}.tp{background:#f3e8ff;color:var(--vi)}
+.sj-st{display:flex;gap:24px}
+.ss strong{display:block;font-size:24px;font-weight:900}.ss span{font-size:11px;color:var(--tx3)}
+
+/* STEPS */
+.fg3s{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{background:var(--w);border:1.5px solid var(--bd);border-radius:var(--rl);padding:26px;transition:all .2s}
+.step:hover{border-color:var(--blm);transform:translateY(-3px);box-shadow:var(--sh)}
+.step-n{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--bl),var(--ind));color:#fff;font-family:'Nunito',sans-serif;font-weight:900;font-size:16px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.step h3{font-size:15px;font-weight:800;margin-bottom:7px}.step p{font-size:13px;color:var(--tx2);line-height:1.6}
+
+/* CTA */
+.cta{background:linear-gradient(135deg,var(--bl),var(--vi));border-radius:var(--rl);padding:60px;text-align:center;margin:0 48px 72px;position:relative;overflow:hidden}
+.cta::before,.cta::after{content:'';position:absolute;border-radius:50%;background:rgba(255,255,255,.05)}
+.cta::before{width:300px;height:300px;top:-80px;right:-80px}.cta::after{width:250px;height:250px;bottom:-60px;left:-60px}
+.cta h2{font-size:34px;font-weight:900;color:#fff;margin-bottom:12px;position:relative;z-index:1}
+.cta>p{font-size:15px;color:rgba(255,255,255,.8);margin-bottom:28px;position:relative;z-index:1}
+.cta-btns{display:flex;gap:12px;justify-content:center;position:relative;z-index:1;flex-wrap:wrap}
+.btn-wh{background:#fff;color:var(--bl);padding:13px 30px;border-radius:var(--r);font-size:15px;font-weight:800;border:none;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all .2s;box-shadow:0 4px 16px rgba(0,0,0,.1)}
+.btn-wh:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,.15)}
+.btn-tr{background:rgba(255,255,255,.15);color:#fff;padding:13px 30px;border-radius:var(--r);font-size:15px;font-weight:800;border:1.5px solid rgba(255,255,255,.3);cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all .2s}
+.btn-tr:hover{background:rgba(255,255,255,.25)}
+
+/* FOOTER */
+footer{background:var(--w);border-top:1px solid var(--bd);padding:52px 48px 26px}
+.ft{max-width:1280px;margin:0 auto}
+.ft-g{display:grid;grid-template-columns:2.5fr 1fr 1fr 1fr;gap:44px;margin-bottom:36px}
+.ft-brand p{font-size:13px;color:var(--tx2);margin-top:10px;line-height:1.65;max-width:270px}
+.ft-col h5{font-size:11px;font-weight:800;color:var(--tx3);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px}
+.ft-col a{display:block;font-size:13px;color:var(--tx2);text-decoration:none;margin-bottom:8px;cursor:pointer;transition:color .2s}
+.ft-col a:hover{color:var(--bl)}
+.ft-btm{border-top:1px solid var(--bd);padding-top:20px;display:flex;justify-content:space-between;font-size:12px;color:var(--tx3)}
+
+/* ── MODALS ── */
+.ov{display:none;position:fixed;inset:0;z-index:9999;background:rgba(26,31,60,.45);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:20px}
+.ov.show{display:flex !important}
+.modal{background:var(--w);border-radius:var(--rl);width:100%;max-width:420px;overflow:hidden;box-shadow:var(--sh3);animation:pop .25s ease;position:relative}
+@keyframes pop{from{opacity:0;transform:scale(.94)translateY(16px)}to{opacity:1;transform:none}}
+.modal-x{position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.2);border:none;color:#fff;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;z-index:2;transition:background .2s}
+.modal-x:hover{background:rgba(255,255,255,.35)}
+.mh{padding:24px 28px;background:linear-gradient(135deg,var(--bl),var(--ind))}
+.mh h2{color:#fff;font-size:20px;font-weight:900;margin-bottom:4px}
+.mh p{color:rgba(255,255,255,.7);font-size:13px}
+.mb{padding:24px 28px}
+.fg{margin-bottom:14px}
+.fg label{display:block;font-size:11px;font-weight:800;color:var(--tx3);margin-bottom:5px;letter-spacing:.5px;text-transform:uppercase}
+.fg input,.fg select{width:100%;padding:11px 13px;background:var(--bg);border:1.5px solid var(--bd);border-radius:var(--rs);color:var(--tx);font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;outline:none;transition:all .2s}
+.fg input:focus,.fg select:focus{border-color:var(--bl);background:var(--w)}
+.ibox{background:var(--bll);border:1px solid var(--blm);border-radius:var(--rs);padding:10px 14px;font-size:13px;color:var(--bl);margin-bottom:16px;font-weight:600;line-height:1.5}
+.ebox{background:var(--rdl);border:1px solid #fca5a5;border-radius:var(--rs);padding:10px 14px;font-size:13px;color:var(--rd);font-weight:700;margin-bottom:12px;display:none}
+.demo-wrap{margin-top:18px;background:var(--bg2);border-radius:var(--r);padding:14px;border:1px dashed var(--bd2)}
+.demo-lbl{font-size:10px;font-weight:800;color:var(--tx3);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px}
+.demo-item{display:flex;align-items:center;justify-content:space-between;padding:9px 11px;background:var(--w);border-radius:9px;cursor:pointer;border:1.5px solid var(--bd);margin-bottom:6px;transition:all .2s}
+.demo-item:last-child{margin-bottom:0}
+.demo-item:hover{border-color:var(--bl)}
+.di-l{display:flex;align-items:center;gap:9px}
+.di-ic{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px}
+.di-name{font-size:12px;font-weight:800}
+.di-info{font-size:10px;color:var(--tx3)}
+.di-r{font-size:11px;font-weight:800;color:var(--bl)}
+
+/* ── DASHBOARD ── */
+.sidebar{width:250px;min-height:100vh;background:var(--w);border-right:1px solid var(--bd);padding:16px 10px;position:fixed;top:0;left:0;z-index:50;display:flex;flex-direction:column}
+.sb-logo{padding:8px 10px 18px;border-bottom:1px solid var(--bd);margin-bottom:14px}
+.sb-logo .logo{font-size:18px}
+.ns{font-size:10px;font-weight:800;color:var(--tx3);letter-spacing:1.5px;padding:10px 10px 5px;text-transform:uppercase}
+.ni{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:var(--rs);cursor:pointer;font-size:13px;font-weight:700;color:var(--tx2);transition:all .2s;margin-bottom:2px}
+.ni:hover{background:var(--bg2);color:var(--tx)}.ni.on{background:var(--bll);color:var(--bl)}
+.ni-ic{font-size:16px;width:18px;text-align:center}
+.ni-b{margin-left:auto;background:var(--rd);color:#fff;padding:2px 6px;border-radius:100px;font-size:10px;font-weight:800}
+.sb-bot{margin-top:auto;padding-top:12px;border-top:1px solid var(--bd)}
+.usr{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--rs);cursor:pointer;transition:background .2s}
+.usr:hover{background:var(--bg2)}
+.ava{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;color:#fff;flex-shrink:0}
+.un{font-size:13px;font-weight:700}.ur{font-size:11px;color:var(--tx3)}
+
+.main{margin-left:250px;min-height:100vh;background:var(--bg);width:calc(100% - 250px);}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(245,247,255,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--bd);padding:0 26px;height:56px;display:flex;align-items:center;justify-content:space-between}
+.tb-t{font-size:16px;font-weight:900;font-family:'Nunito',sans-serif}
+.tb-r{display:flex;align-items:center;gap:10px}
+.ib{width:34px;height:34px;border-radius:var(--rs);background:var(--w);border:1.5px solid var(--bd);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;transition:all .2s;position:relative}
+.ib:hover{border-color:var(--bl)}
+.reddot{position:absolute;top:5px;right:5px;width:6px;height:6px;border-radius:50%;background:var(--rd);border:2px solid var(--bg)}
+
+/* panels */
+.pnl{display:none;padding:26px 32px}.pnl.on{display:block;width:100%}
+#pnl-course{padding:0}
+
+/* HOME */
+.wel{background:linear-gradient(135deg,var(--bl),var(--ind));border-radius:var(--rl);padding:26px 32px;display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;overflow:hidden;position:relative;max-width:1200px}
+.wel::before{content:'';position:absolute;top:-50px;right:100px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.05)}
+.wt h2{font-size:21px;font-weight:900;color:#fff;margin-bottom:5px}.wt p{font-size:13px;color:rgba(255,255,255,.7);margin-bottom:13px}
+.wtags{display:flex;gap:8px}.wtag{background:rgba(255,255,255,.15);border-radius:7px;padding:4px 11px;font-size:12px;font-weight:700;color:#fff}
+.wst{display:flex;flex-direction:column;gap:7px;position:relative;z-index:1}
+.ws{background:rgba(255,255,255,.13);border-radius:9px;padding:8px 13px;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.ws span{font-size:12px;font-weight:700;color:#fff}
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px;max-width:1200px}
+.sc{background:var(--w);border:1.5px solid var(--bd);border-radius:var(--r);padding:18px;transition:all .2s}
+.sc:hover{border-color:var(--blm);transform:translateY(-2px);box-shadow:var(--sh)}
+.sc-ic{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:10px}
+.sc-n{font-family:'Nunito',sans-serif;font-size:26px;font-weight:900;margin-bottom:3px}
+.sc-l{font-size:12px;color:var(--tx3)}.sc-ch{font-size:11px;color:var(--gr);margin-top:5px;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:1200px}
+.card{background:var(--w);border:1.5px solid var(--bd);border-radius:var(--r);padding:20px}
+.card-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.card-h h3{font-size:13px;font-weight:800}.card-h a{font-size:12px;color:var(--bl);cursor:pointer;font-weight:700}
+.pi{margin-bottom:13px}
+.pl{display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px;font-weight:600}
+.pl span:last-child{color:var(--tx3)}
+.pb{height:7px;background:var(--bg2);border-radius:4px;overflow:hidden;border:1px solid var(--bd)}
+.pf{height:100%;border-radius:4px}.pf-b{background:linear-gradient(90deg,var(--bl),var(--ind))}.pf-p{background:linear-gradient(90deg,var(--vi),#a78bfa)}
+.ai{display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px solid var(--bd)}.ai:last-child{border:none}
+.a-ic{width:32px;height:32px;border-radius:8px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.at strong{font-size:12px;font-weight:700}.at p{font-size:11px;color:var(--tx3);margin-top:2px}
+.a-tm{font-size:11px;color:var(--tx3);margin-left:auto}
+
+/* COURSE */
+.course-layout{display:grid;grid-template-columns:280px 1fr;min-height:calc(100vh - 56px)}
+.cs{background:var(--w);border-right:1px solid var(--bd);padding:16px 10px;overflow-y:auto;max-height:calc(100vh - 56px);position:sticky;top:56px}
+.cs-hd{font-size:13px;font-weight:900;padding:4px 8px;margin-bottom:12px}
+.tg{margin-bottom:5px}
+.tgh{display:flex;align-items:center;gap:8px;padding:9px 10px;background:var(--bg);border:1.5px solid transparent;border-radius:var(--rs);cursor:pointer;font-size:12px;font-weight:700;transition:all .2s;margin-bottom:3px}
+.tgh:hover{border-color:var(--bd2)}.tgh.open{background:var(--bll);border-color:var(--blm);color:var(--bl)}
+.tg-n{width:20px;height:20px;border-radius:5px;background:var(--bd);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:var(--tx3);flex-shrink:0}
+.tg-n.done{background:var(--gr);color:#fff}
+.tg-arr{font-size:10px;color:var(--tx3);margin-left:auto;transition:transform .2s}.tgh.open .tg-arr{transform:rotate(180deg)}
+.lis{display:none;flex-direction:column;gap:2px;padding-left:9px}.lis.open{display:flex}
+.li{display:flex;align-items:center;gap:7px;padding:7px 9px;border-radius:7px;cursor:pointer;font-size:12px;font-weight:600;color:var(--tx2);transition:all .2s;border:1.5px solid transparent}
+.li:hover{background:var(--bg2);color:var(--tx)}.li.cur{background:var(--bll);border-color:var(--blm);color:var(--bl)}.li.done{color:var(--gr)}
+
+.cm{padding:28px 36px;overflow-y:auto;max-height:calc(100vh - 56px)}
+.lhd{margin-bottom:22px}
+.lhd-bc{font-size:12px;color:var(--tx3);margin-bottom:8px;font-weight:500}.lhd-bc span{color:var(--bl);font-weight:700}
+.lhd h1{font-size:24px;font-weight:900;margin-bottom:9px}
+.lhd-m{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ltag{padding:4px 10px;border-radius:6px;font-size:11px;font-weight:800}
+.ltv{background:var(--bll);color:var(--bl)}.ltl{background:var(--grl);color:var(--gr)}.ltt{background:var(--yll);color:var(--yl)}
+.lhd-m span{font-size:12px;color:var(--tx3);font-weight:500}
+
+.vbox{background:#0f0f1a;border-radius:var(--rl);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;border:1px solid var(--bd);margin-bottom:16px;overflow:hidden}
+.vbox iframe{width:100%;height:100%;border:none}
+.vp{text-align:center;color:rgba(255,255,255,.3)}
+.plc{width:62px;height:62px;border-radius:50%;background:rgba(79,110,247,.2);border:2px solid var(--bl);display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto 10px;cursor:pointer;transition:all .2s}
+.plc:hover{background:var(--bl);transform:scale(1.06)}
+.urow{display:flex;gap:8px;margin-bottom:16px}
+.urow input{flex:1;padding:9px 13px;background:var(--bg);border:1.5px solid var(--bd);border-radius:var(--rs);color:var(--tx);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;outline:none;transition:all .2s}
+.urow input:focus{border-color:var(--bl);background:var(--w)}
+
+.lec{background:var(--w);border:1.5px solid var(--bd);border-radius:var(--rl);padding:28px;font-size:15px;line-height:1.8;color:var(--tx2)}
+.lec h3{font-size:18px;color:var(--tx);font-weight:900;margin:22px 0 10px}.lec p{margin-bottom:12px}
+.lec code{background:var(--bll);border:1px solid var(--blm);border-radius:5px;padding:2px 7px;font-size:12px;color:var(--bl);font-family:monospace}
+.lec pre{background:var(--tx);border-radius:var(--r);padding:18px;font-family:monospace;font-size:13px;color:#a5f3fc;overflow-x:auto;margin:14px 0;line-height:1.6}
+.lec ul{margin:10px 0 12px 18px}.lec li{margin-bottom:6px}
+
+.tbox{background:var(--w);border:1.5px solid var(--bd);border-radius:var(--rl);padding:24px;margin-bottom:16px}
+.tq{font-size:16px;font-weight:900;margin-bottom:7px}.td{font-size:14px;color:var(--tx2);line-height:1.65;margin-bottom:18px}
+.ced{border:2px solid var(--bd);border-radius:var(--r);overflow:hidden;margin-bottom:12px;transition:border-color .3s}
+.ced.ok{border-color:var(--gr);box-shadow:0 0 18px rgba(34,197,94,.1)}.ced.er{border-color:var(--rd);box-shadow:0 0 18px rgba(239,68,68,.08)}
+.cedh{background:var(--tx);padding:9px 15px;display:flex;align-items:center;justify-content:space-between}
+.cedl{font-size:10px;font-weight:800;color:rgba(255,255,255,.3);letter-spacing:1.5px}
+.cedd{display:flex;gap:5px}.cdot{width:10px;height:10px;border-radius:50%}
+.cedta{width:100%;min-height:140px;padding:16px;background:#1a1a2e;border:none;resize:vertical;font-family:monospace;font-size:13px;color:#e2e8f0;outline:none;line-height:1.6}
+.res{border-radius:var(--rs);padding:11px 15px;font-size:13px;font-weight:700;display:none;align-items:center;gap:8px;margin-bottom:12px}
+.res.ok{background:var(--grl);border:1px solid #86efac;color:#166534;display:flex}
+.res.er{background:var(--rdl);border:1px solid #fca5a5;color:#991b1b;display:flex}
+.res.hi{background:var(--yll);border:1px solid #fcd34d;color:#92400e;display:flex}
+.qopt{display:flex;align-items:center;gap:11px;padding:11px 14px;background:var(--bg);border:1.5px solid var(--bd);border-radius:var(--rs);cursor:pointer;margin-bottom:9px;font-size:14px;font-weight:600;transition:all .2s}
+.qopt:hover{border-color:var(--blm);background:var(--bll)}.qopt.ch{border-color:var(--bl);background:var(--bll);color:var(--bl)}
+.qopt.ok{border-color:var(--gr);background:var(--grl);color:#166534}.qopt.er{border-color:var(--rd);background:var(--rdl);color:#991b1b}
+.ql{width:26px;height:26px;border-radius:6px;background:var(--bd);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0}
+.lnav{display:flex;justify-content:space-between;margin-top:24px;padding-top:20px;border-top:1px solid var(--bd)}
+.bn{padding:9px 20px;border-radius:var(--rs);font-size:13px;font-weight:700;cursor:pointer;border:none;font-family:'Plus Jakarta Sans',sans-serif;transition:all .2s}
+.bn-p{background:var(--w);color:var(--tx2);border:1.5px solid var(--bd)}.bn-p:hover{border-color:var(--bl);color:var(--bl)}
+.bn-n{background:linear-gradient(135deg,var(--bl),var(--ind));color:#fff}.bn-n:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(79,110,247,.35)}
+
+/* TEACHER */
+.tform{background:var(--w);border:1.5px solid var(--bd);border-radius:var(--rl);padding:24px;margin-bottom:22px}
+.tform h3{font-size:15px;font-weight:900;margin-bottom:18px}
+.fr2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mls{display:flex;flex-direction:column;gap:9px}
+.mli{background:var(--w);border:1.5px solid var(--bd);border-radius:var(--r);padding:14px 16px;display:flex;align-items:center;gap:12px;transition:all .2s}
+.mli:hover{border-color:var(--blm)}.mli-ic{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.mli-info{flex:1}.mli-info h4{font-size:13px;font-weight:700;margin-bottom:2px}.mli-info p{font-size:11px;color:var(--tx3)}
+.del-btn{background:var(--rdl);border:1px solid #fca5a5;color:#991b1b;padding:6px 12px;border-radius:7px;cursor:pointer;font-size:12px;font-weight:700;font-family:'Plus Jakarta Sans',sans-serif;transition:all .2s}
+.del-btn:hover{background:var(--rd);color:#fff}
+
+/* ADMIN */
+.adm-tabs{display:flex;gap:3px;background:var(--w);border:1.5px solid var(--bd);border-radius:var(--rs);padding:3px;width:fit-content;margin-bottom:20px}
+.atb{padding:8px 18px;border-radius:7px;cursor:pointer;font-size:12px;font-weight:700;color:var(--tx2);transition:all .2s;border:none;background:transparent;font-family:'Plus Jakarta Sans',sans-serif}
+.atb.on{background:linear-gradient(135deg,var(--bl),var(--ind));color:#fff}
+.tw{background:var(--w);border:1.5px solid var(--bd);border-radius:var(--r);overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th{padding:11px 16px;font-size:11px;font-weight:800;color:var(--tx3);letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid var(--bd);text-align:left;background:var(--bg)}
+td{padding:12px 16px;font-size:13px;border-bottom:1px solid var(--bd)}
+tr:last-child td{border:none}
+tr:hover td{background:rgba(79,110,247,.02)}
+.snm{display:flex;align-items:center;gap:9px}
+.mav{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;flex-shrink:0}
+.bs{padding:3px 9px;border-radius:6px;font-size:11px;font-weight:800}
+.bs-ok{background:var(--grl);color:#166534}.bs-nd{background:var(--rdl);color:#991b1b}
+.appr{background:var(--grl);border:1px solid #86efac;color:#166534;padding:6px 12px;border-radius:7px;cursor:pointer;font-size:11px;font-weight:800;font-family:'Plus Jakarta Sans',sans-serif;transition:all .2s}
+.appr:hover{background:var(--gr);color:#fff}
+.rej{background:var(--rdl);border:1px solid #fca5a5;color:#991b1b;padding:6px 9px;border-radius:7px;cursor:pointer;font-size:11px;font-weight:800;font-family:'Plus Jakarta Sans',sans-serif;transition:all .2s}
+.rej:hover{background:var(--rd);color:#fff}
+.add-u{background:linear-gradient(135deg,var(--bl),var(--ind));color:#fff;padding:9px 20px;border-radius:var(--r);border:none;font-size:13px;font-weight:700;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all .2s}
+.add-u:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(79,110,247,.3)}
+.pcard{background:var(--w);border:1.5px solid #fcd34d;border-radius:var(--r);padding:18px;margin-bottom:13px}
+.pcard h4{font-size:14px;font-weight:800;margin-bottom:3px}
+.pcard-m{font-size:12px;color:var(--tx3);margin-bottom:12px}
+.pact{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cred-box{background:var(--bg2);border:1px solid var(--bd);border-radius:8px;padding:10px 13px;font-size:12px;margin-top:11px;display:none}
+.cred-box.on{display:block}
+.copy-btn{background:linear-gradient(135deg,var(--bl),var(--ind));color:#fff;padding:5px 12px;border-radius:7px;border:none;font-size:11px;font-weight:700;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;margin-top:8px;transition:all .2s}
+
+/* FEEDBACK */
+.fbw{background:var(--w);border:1.5px solid var(--bd);border-radius:var(--rl);padding:22px;margin-bottom:22px}
+.fbw h3{font-size:14px;font-weight:800;margin-bottom:12px}
+.stars{display:flex;gap:5px;margin-bottom:12px}
+.st{font-size:20px;cursor:pointer;transition:transform .15s;filter:grayscale(1);opacity:.3}.st.on{filter:none;opacity:1}.st:hover{transform:scale(1.2)}
+.fbl{display:flex;flex-direction:column;gap:13px}
+.fbi{background:var(--w);border:1.5px solid var(--bd);border-radius:var(--r);padding:18px;transition:all .2s}
+.fbi:hover{border-color:var(--blm)}.fbi-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.fbi-fr{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:700}
+.fbi-tm{font-size:11px;color:var(--tx3)}
+.fbi-tx{font-size:14px;color:var(--tx2);line-height:1.6;margin-bottom:10px}
+.fbi-rep{background:var(--bll);border:1px solid var(--blm);border-radius:var(--rs);padding:10px;margin-top:9px;font-size:13px;color:var(--bl)}
+.repf{margin-top:10px;display:none}.repf.on{display:block}
+.repf textarea{width:100%;padding:9px 12px;background:var(--bg);border:1.5px solid var(--bd);border-radius:var(--rs);color:var(--tx);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;outline:none;resize:none;min-height:65px}
+.repf textarea:focus{border-color:var(--bl)}
+
+/* EXAM */
+.exam-list{display:flex;flex-direction:column;gap:14px}
+.excard{background:var(--w);border:1.5px solid var(--bd);border-radius:var(--rl);padding:22px;display:flex;align-items:center;gap:18px;cursor:pointer;transition:all .2s}
+.excard:hover{border-color:var(--blm);transform:translateY(-2px);box-shadow:var(--sh)}
+.ex-ic{width:52px;height:52px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+.ex-info{flex:1}.ex-info h3{font-size:14px;font-weight:800;margin-bottom:4px}.ex-info p{font-size:13px;color:var(--tx2)}
+.ex-tags{display:flex;gap:8px;margin-top:7px;flex-wrap:wrap}
+.etag{padding:3px 9px;border-radius:6px;font-size:11px;font-weight:700}
+.et-b{background:var(--bll);color:var(--bl)}.et-g{background:var(--grl);color:var(--gr)}.et-y{background:var(--yll);color:var(--yl)}
+.ex-sc{text-align:right;flex-shrink:0}
+.ex-sc .sn{font-family:'Nunito',sans-serif;font-size:26px;font-weight:900}
+.ex-sc .sl{font-size:11px;color:var(--tx3)}
+/* runner */
+.eprog{background:var(--bg2);border:1.5px solid var(--bd);border-radius:var(--r);padding:18px 22px;margin-bottom:22px;display:flex;align-items:center;justify-content:space-between}
+.ep-bar{flex:1;margin:0 18px;height:8px;background:var(--bd);border-radius:4px;overflow:hidden}
+.ep-fill{height:100%;background:linear-gradient(90deg,var(--bl),var(--ind));border-radius:4px;transition:width .4s}
+.ep-timer{font-family:'Nunito',sans-serif;font-size:22px;font-weight:900;color:var(--rd);min-width:50px;text-align:right}
+.ep-q{font-size:13px;font-weight:700;color:var(--tx3)}
+.exqbox{background:var(--w);border:1.5px solid var(--bd);border-radius:var(--rl);padding:26px;margin-bottom:18px}
+.eqn{font-size:11px;font-weight:800;color:var(--bl);letter-spacing:1px;text-transform:uppercase;margin-bottom:9px}
+.eqt{font-size:17px;font-weight:800;margin-bottom:20px;line-height:1.4}
+.eqo{display:flex;align-items:center;gap:11px;padding:12px 14px;background:var(--bg);border:1.5px solid var(--bd);border-radius:var(--rs);cursor:pointer;margin-bottom:9px;font-size:14px;font-weight:600;transition:all .2s}
+.eqo:hover{border-color:var(--blm);background:var(--bll)}.eqo.ch{border-color:var(--bl);background:var(--bll);color:var(--bl)}
+.eqo.ok{border-color:var(--gr);background:var(--grl);color:#166534}.eqo.er{border-color:var(--rd);background:var(--rdl);color:#991b1b}
+.eql{width:27px;height:27px;border-radius:7px;background:var(--bd);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0}
+.exres{background:var(--w);border:1.5px solid var(--bd);border-radius:var(--rl);padding:36px;text-align:center}
+.er-circ{width:100px;height:100px;border-radius:50%;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;font-family:'Nunito',sans-serif;font-size:30px;font-weight:900;color:#fff}
+.erc-ok{background:linear-gradient(135deg,var(--gr),#34d399)}.erc-er{background:linear-gradient(135deg,var(--rd),#f87171)}
+.er-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}
+.ers{background:var(--bg2);border-radius:var(--r);padding:14px;border:1px solid var(--bd)}
+.ers strong{display:block;font-family:'Nunito',sans-serif;font-size:24px;font-weight:900;margin-bottom:3px}
+.ers span{font-size:12px;color:var(--tx3)}
+
+/* ACHIEVEMENTS */
+.ach-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}
+.ach{background:var(--w);border:1.5px solid var(--bd);border-radius:var(--rl);padding:20px;text-align:center;transition:all .3s}
+.ach.on{border-color:var(--blm);box-shadow:var(--sh)}.ach.off{opacity:.4;filter:grayscale(.5)}
+.ach:hover.on{transform:translateY(-3px);box-shadow:var(--sh2)}
+.ach-em{font-size:40px;margin-bottom:10px}.ach h4{font-size:12px;font-weight:800;margin-bottom:4px}
+.ach p{font-size:11px;color:var(--tx3);line-height:1.4}.ach-tag{display:inline-block;padding:3px 9px;border-radius:100px;font-size:10px;font-weight:800;margin-top:7px}
+.at-g{background:var(--yll);color:#92400e}.at-s{background:var(--bg2);color:var(--tx3)}.at-b{background:#fff7ed;color:#c2410c}.at-l{background:var(--bg2);color:var(--tx3)}
+.pts-banner{background:linear-gradient(135deg,var(--bl),var(--ind));border-radius:var(--rl);padding:22px 28px;display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.pb-l h3{font-size:17px;font-weight:900;color:#fff;margin-bottom:3px}.pb-l p{font-size:13px;color:rgba(255,255,255,.7)}
+.pb-n{font-family:'Nunito',sans-serif;font-size:44px;font-weight:900;color:#fff;line-height:1}
+.pb-s{font-size:13px;color:rgba(255,255,255,.6);margin-top:3px}
+
+/* CERT */
+.cert-card{background:linear-gradient(135deg,#fffbeb,#fef9c3);border:2px solid #fcd34d;border-radius:var(--rl);overflow:hidden;max-width:680px;margin:0 auto;box-shadow:var(--sh3)}
+.cert-h{background:linear-gradient(135deg,var(--bl),var(--ind));padding:26px 36px;text-align:center}
+.cert-h h2{font-size:26px;font-weight:900;color:#fff;margin-bottom:4px}
+.cert-h p{color:rgba(255,255,255,.7);font-size:14px}
+.cert-b{padding:32px 36px;text-align:center}
+.cert-b .ct{font-size:16px;color:var(--tx2);margin-bottom:7px}
+.cert-b .cn{font-size:30px;font-weight:900;color:var(--tx);margin-bottom:14px;padding-bottom:14px;border-bottom:2px solid #fcd34d}
+.cert-f{padding:18px 36px;border-top:1px solid #fcd34d;display:flex;align-items:center;justify-content:space-between;background:rgba(251,191,36,.05)}
+.cert-seal{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--bl),var(--ind));display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 4px 14px rgba(79,110,247,.3)}
+.cert-locked{background:var(--w);border:1.5px solid var(--bd);border-radius:var(--rl);padding:44px;text-align:center}
+
+/* NOTIF */
+.nl{display:flex;flex-direction:column;gap:9px}
+.ni2{background:var(--w);border:1.5px solid var(--bd);border-radius:var(--r);padding:14px 16px;display:flex;gap:11px;align-items:flex-start;transition:all .2s}
+.ni2.u{border-left:3px solid var(--bl)}.ni2:hover{border-color:var(--blm);box-shadow:var(--sh)}
+.nd{width:8px;height:8px;border-radius:50%;background:var(--bl);margin-top:4px;flex-shrink:0}.ni2.r .nd{background:var(--tx3)}
+.nt strong{font-size:13px;font-weight:700}.nt p{font-size:12px;color:var(--tx2);margin-top:2px}
+.ntm{font-size:11px;color:var(--tx3);margin-left:auto;white-space:nowrap}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;z-index:99999;padding:13px 20px;border-radius:var(--r);font-weight:700;font-size:13px;display:none;box-shadow:var(--sh2);animation:tin .25s ease}
+@keyframes tin{from{transform:translateX(70px);opacity:0}to{transform:none;opacity:1}}
+.tok{background:var(--gr);color:#fff}.ter{background:var(--rd);color:#fff}.tin{background:linear-gradient(135deg,var(--bl),var(--ind));color:#fff}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .nav{padding:0 18px;height:56px}
+  .nav-links{display:none}
+  .hero{grid-template-columns:1fr;gap:28px;padding:80px 18px 48px}
+  .hero h1{font-size:34px}.hv{display:none}
+  .prev-strip,.sec{padding:48px 18px}
+  .prev-grid,.fg3,.fg3s{grid-template-columns:1fr}
+  .fg2{grid-template-columns:1fr}.cta{margin:0 18px 48px;padding:36px 22px}
+  .ft-g{grid-template-columns:1fr 1fr}.ft-g>div:first-child{grid-column:1/-1}
+  footer{padding:36px 18px 22px}
+  .sidebar{transform:translateX(-100%);transition:transform .3s;width:256px}
+  .sidebar.open{transform:translateX(0);box-shadow:4px 0 24px rgba(0,0,0,.12)}
+  .main{margin-left:0}.sg{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}
+  .course-layout{grid-template-columns:1fr}.cs{display:none}.cm{padding:18px}
+  .ach-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ════ LANDING ════ -->
+<div id="LANDING">
+  <nav class="nav" id="topnav">
+    <div class="logo" onclick="scrollToSec('hero')">E-<b>Dual</b>.kz</div>
+    <div class="nav-links" id="navLinks">
+      <a onclick="scrollToSec('sec-prev')" id="nl-0">Платформа</a>
+      <a onclick="scrollToSec('sec-feat')" id="nl-1">Мүмкіндіктер</a>
+      <a onclick="scrollToSec('sec-subj')" id="nl-2">Пәндер</a>
+      <a onclick="scrollToSec('sec-how')"  id="nl-3">Қалай бастау</a>
+    </div>
+    <div class="nav-r">
+      <button class="btn btn-out" onclick="showLogin()">Кіру</button>
+      <button class="btn btn-blue" onclick="showReq()">Тіркелу сұрауы →</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero" id="hero">
+    <div>
+      <div class="hero-pill"><div class="pdot"></div>Қазақстандық білім платформасы</div>
+      <h1>Цифрлық білім — <span class="hl">болашаққа</span> қадам</h1>
+      <p>WEB бағдарламалау және Информатика пәндері. Видеосабақтар, лекциялар, интерактивті код тапсырмалары және AR технологиясы — бір платформада.</p>
+      <div class="hero-cta">
+        <button class="btn btn-blue btn-lg" onclick="showReq()">Тіркелу сұрауы →</button>
+        <button class="btn btn-out btn-lg" onclick="showLogin()">Кіру</button>
+      </div>
+      <div class="hero-nums">
+        <div class="hn"><strong>500+</strong><span>Студент</span></div>
+        <div class="hn"><strong>30</strong><span>Тақырып</span></div>
+        <div class="hn"><strong>90+</strong><span>Сабақ</span></div>
+        <div class="hn"><strong>AR</strong><span>Тапсырмалар</span></div>
+      </div>
+    </div>
+    <div class="hv">
+      <div class="hv-badge hb1">✅ Тапсырма дұрыс! +100 ұпай 🎉</div>
+      <div class="hv-card">
+        <div class="hv-top">
+          <div class="hv-ic">🌐</div>
+          <div><h4>WEB Бағдарламалау</h4><p>Тақырып 1 — HTML Негіздері</p></div>
+        </div>
+        <div class="hv-body">
+          <div class="lr done"><div class="lr-i g">✓</div><div class="lr-nm">HTML Кіріспе видео</div><div class="lr-tp">Видео</div></div>
+          <div class="lr done"><div class="lr-i g">✓</div><div class="lr-nm">HTML тегтері лекция</div><div class="lr-tp">Лекция</div></div>
+          <div class="lr cur"><div class="lr-i b">▶</div><div class="lr-nm">HTML тапсырма</div><div class="lr-tp">Тапсырма</div></div>
+          <div class="lr"><div class="lr-i x">🔒</div><div class="lr-nm">CSS Негіздері</div><div class="lr-tp">Видео</div></div>
+        </div>
+      </div>
+      <div class="hv-badge hb2">💻 Код тексерілуде...</div>
+    </div>
+  </div>
+
+  <!-- PLATFORM PREVIEW -->
+  <div style="background:var(--bg);padding:0 48px;text-align:center">
+    <div style="border-top:1px dashed var(--bd);max-width:1280px;margin:0 auto;padding:32px 0 0;position:relative">
+      <span style="position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--bg);padding:0 16px;font-size:11px;font-weight:800;color:var(--tx3);letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap">Платформа туралы толығырақ</span>
+    </div>
+  </div>
+  <div class="prev-strip" id="sec-prev">
+    <div class="prev-inner">
+      <div class="prev-hd">
+        <div class="chip">📸 Платформа алдын ала қарау</div>
+        <h2>Платформа қалай жұмыс істейді?</h2>
+      </div>
+      <div class="prev-grid">
+        <div class="pcard">
+          <div class="pcard-h" style="background:linear-gradient(135deg,#4f6ef7,#6366f1)">
+            <div style="width:28px;height:28px;border-radius:7px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:14px">🌐</div>
+            <span style="color:#fff;font-size:13px;font-weight:800;margin-left:7px">Курс навигациясы</span>
+          </div>
+          <div class="pcard-b">
+            <div class="prow"><div class="pic" style="background:#dcfce7">✅</div><div><div style="font-weight:700;font-size:11px">HTML Негіздері</div><div style="font-size:10px;color:#8b93b5">Видео + Лекция + Тапсырма</div></div></div>
+            <div class="prow"><div class="pic" style="background:#dcfce7">✅</div><div><div style="font-weight:700;font-size:11px">CSS Стильдеу</div><div style="font-size:10px;color:#8b93b5">Видео + Лекция + Тапсырма</div></div></div>
+            <div class="prow" style="background:#eef0ff;border-color:#c5cbff"><div class="pic" style="background:#4f6ef7"><span style="color:#fff;font-size:10px">▶</span></div><div><div style="font-weight:800;font-size:11px;color:#4f6ef7">JavaScript</div><div style="font-size:10px;color:#4f6ef7">Жалғасуда...</div></div></div>
+            <div class="prow" style="opacity:.45"><div class="pic" style="background:#eef0fb">🔒</div><div><div style="font-weight:700;font-size:11px">React Фреймворк</div><div style="font-size:10px;color:#8b93b5">Жабық</div></div></div>
+          </div>
+          <div class="pf" style="color:#4f6ef7">📚 Stepik сияқты сабақ жүйесі</div>
+        </div>
+        <div class="pcard">
+          <div class="pcard-h" style="background:#1a1a2e">
+            <span style="color:rgba(255,255,255,.4);font-size:11px;font-weight:800;letter-spacing:1px">CODE EDITOR</span>
+            <div style="display:flex;gap:4px;margin-left:auto"><div style="width:9px;height:9px;border-radius:50%;background:#ef4444"></div><div style="width:9px;height:9px;border-radius:50%;background:#f59e0b"></div><div style="width:9px;height:9px;border-radius:50%;background:#22c55e"></div></div>
+          </div>
+          <div class="pcard-b">
+            <div style="font-size:13px;font-weight:800;margin-bottom:3px">HTML DOCTYPE жазыңыз</div>
+            <div style="font-size:11px;color:#8b93b5;margin-bottom:11px">HTML5 бос шаблонын жасаңыз</div>
+            <div style="background:#1a1a2e;border-radius:9px;padding:11px;font-family:monospace;font-size:11px;color:#a5f3fc;line-height:1.6;margin-bottom:9px">&lt;!DOCTYPE html&gt;<br>&lt;html&gt;<br>&nbsp;&lt;head&gt;&lt;/head&gt;<br>&nbsp;&lt;body&gt;&lt;/body&gt;<br>&lt;/html&gt;</div>
+            <div style="background:#dcfce7;border:1px solid #86efac;border-radius:7px;padding:8px 11px;font-size:12px;font-weight:800;color:#166534;display:flex;align-items:center;gap:6px">✅ Дұрыс! +100 ұпай!</div>
+          </div>
+          <div class="pf" style="color:#22c55e">✅ Автоматты код тексеру</div>
+        </div>
+        <div class="pcard">
+          <div class="pcard-h" style="background:linear-gradient(135deg,#22c55e,#0ea5e9)">
+            <div style="width:28px;height:28px;border-radius:7px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:14px">⚙️</div>
+            <span style="color:#fff;font-size:13px;font-weight:800;margin-left:7px">Әкімші Панелі</span>
+            <div onclick="showLogin()" style="margin-left:auto;background:rgba(255,255,255,.2);border-radius:6px;padding:4px 9px;font-size:11px;font-weight:800;color:#fff;cursor:pointer">Кіру →</div>
+          </div>
+          <div class="pcard-b">
+            <div class="prow"><div class="pic" style="background:#4f6ef7"><span style="color:#fff;font-size:10px;font-weight:800">А</span></div><div style="flex:1"><div style="font-weight:700;font-size:11px">Айдана Мәди</div><div style="font-size:10px;color:#8b93b5">student ••••</div></div><div style="background:#dcfce7;border-radius:5px;padding:2px 7px;font-size:10px;font-weight:800;color:#166534">Белсенді</div></div>
+            <div class="prow" style="background:#fef9c3;border-color:#fcd34d"><div class="pic" style="background:#f59e0b"><span style="color:#fff;font-size:10px;font-weight:800">С</span></div><div style="flex:1"><div style="font-weight:700;font-size:11px">Сәкен Оразов</div><div style="font-size:10px;color:#92400e">Растауды күтуде</div></div><div style="display:flex;gap:3px"><div style="background:#22c55e;border-radius:4px;padding:3px 6px;font-size:10px;font-weight:800;color:#fff;cursor:pointer">✅</div><div style="background:#ef4444;border-radius:4px;padding:3px 6px;font-size:10px;font-weight:800;color:#fff;cursor:pointer">✕</div></div></div>
+            <div class="prow"><div class="pic" style="background:#6366f1"><span style="color:#fff;font-size:10px;font-weight:800">Ж</span></div><div style="flex:1"><div style="font-weight:700;font-size:11px">Жанара Ибраева</div><div style="font-size:10px;color:#8b93b5">teacher ••••</div></div><div style="background:#f3e8ff;border-radius:5px;padding:2px 7px;font-size:10px;font-weight:800;color:#7c3aed">Оқытушы</div></div>
+          </div>
+          <div class="pf" style="color:#22c55e">🔐 Тек Сіз тіркейсіз — қауіпсіз!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <div class="sec" id="sec-feat">
+    <div class="chip">⚡ Мүмкіндіктер</div>
+    <h2>Неге E-Dual.kz?</h2>
+    <p class="lead">Stepik сияқты интерактивті оқыту — қазақстандық студент үшін арнайы жасалған платформа.</p>
+    <div class="fg3">
+      <div class="fc"><div class="fc-ic ic-b">🎬</div><h3>Видеосабақтар</h3><p>HD сапалы оқытушы видеолары. YouTube арқылы тікелей платформада қарау.</p></div>
+      <div class="fc"><div class="fc-ic ic-g">📖</div><h3>Лекциялар</h3><p>Толық теориялық материал, код мысалдарымен және түсіндірмелермен.</p></div>
+      <div class="fc"><div class="fc-ic ic-y">💻</div><h3>Код Тапсырмалар</h3><p>Код жазып тексер — дұрыс болса жасыл, қате болса қызыл. Автоматты тексеру!</p></div>
+      <div class="fc"><div class="fc-ic ic-c">🥽</div><h3>AR Тапсырмалар</h3><p>Blippar платформасындағы кеңейтілген шындық тапсырмаларына тікелей сілтеме.</p></div>
+      <div class="fc"><div class="fc-ic ic-p">🏅</div><h3>Жетістіктер</h3><p>Тест тапсыр, сертификат ал, жетістіктеріңді жина — оқуды ойынға айналдыр!</p></div>
+      <div class="fc"><div class="fc-ic ic-r">💬</div><h3>Кері Байланыс</h3><p>Оқытушыға сұрақ қой, баға бер — тікелей платформадан.</p></div>
+    </div>
+  </div>
+
+  <!-- SUBJECTS -->
+  <div class="sec" id="sec-subj">
+    <div class="chip">📚 Пәндер</div>
+    <h2>Оқу бағдарламалары</h2>
+    <p class="lead">Екі пән — 15 тақырыптан, видео + лекция + тапсырма форматында.</p>
+    <div class="fg2">
+      <div class="sj web" onclick="showLogin()">
+        <div class="sj-ic b">🌐</div>
+        <h3>WEB Бағдарламалау</h3>
+        <p>HTML-дан React және Node.js-ке дейін. Толық Front-end және Back-end оқу жолы.</p>
+        <div class="tags"><span class="tag tb">HTML5</span><span class="tag tb">CSS3</span><span class="tag tb">JavaScript</span><span class="tag tb">React</span><span class="tag tb">Node.js</span></div>
+        <div class="sj-st"><div class="ss"><strong>15</strong><span>Тақырып</span></div><div class="ss"><strong>45</strong><span>Сабақ</span></div><div class="ss"><strong>15</strong><span>Тапсырма</span></div></div>
+      </div>
+      <div class="sj inf" onclick="showLogin()">
+        <div class="sj-ic p">💻</div>
+        <h3>Информатика</h3>
+        <p>Алгоритмдерден деректер базасы, желілер және жасанды интеллект негіздеріне дейін.</p>
+        <div class="tags"><span class="tag tp">Алгоритмдер</span><span class="tag tp">Python</span><span class="tag tp">SQL</span><span class="tag tp">OOP</span><span class="tag tp">Желілер</span></div>
+        <div class="sj-st"><div class="ss"><strong>15</strong><span>Тақырып</span></div><div class="ss"><strong>45</strong><span>Сабақ</span></div><div class="ss"><strong>15</strong><span>Тапсырма</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW -->
+  <div class="sec" id="sec-how">
+    <div class="chip">🚀 Қалай бастау</div>
+    <h2>3 қадамда бастау</h2>
+    <p class="lead">Платформаға кіру өте оңай — тіркелу сұрауы жіберіп, жауапты күтіңіз.</p>
+    <div class="fg3s">
+      <div class="step"><div class="step-n">1</div><h3>Сұрау жіберу</h3><p>«Тіркелу сұрауы» батырмасын басып, атыңызды, поштаңызды және рөліңізді жазыңыз.</p></div>
+      <div class="step"><div class="step-n">2</div><h3>Растауды күту</h3><p>Әкімші (Аkerke) сұрауыңызды растайды және поштаңызға <strong>логин + пароль</strong> жібереді.</p></div>
+      <div class="step"><div class="step-n">3</div><h3>Кіріп оқу</h3><p>Поштадан келген деректермен кіріңіз. Видеосабақ қара, лекция оқы, тапсырма орында!</p></div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta">
+    <h2>Бүгін бастауға дайынсыз ба?</h2>
+    <p>E-Dual.kz платформасына қосылып, болашақтың мамандарымен бірге оқыңыз</p>
+    <div class="cta-btns">
+      <button class="btn-wh" onclick="showLogin()">Кіру →</button>
+      <button class="btn-tr" onclick="showReq()">Тіркелу сұрауы</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="ft">
+      <div class="ft-g">
+        <div class="ft-brand"><div class="logo">E-<b>Dual</b>.kz</div><p>Қазақстандық студенттер үшін жасалған дуальды білім беру платформасы.</p></div>
+        <div class="ft-col"><h5>Платформа</h5><a onclick="showLogin()">Кіру</a><a onclick="showReq()">Тіркелу</a><a onclick="scrollToSec('sec-subj')">Пәндер</a></div>
+        <div class="ft-col"><h5>Оқу</h5><a>Видеосабақтар</a><a>Лекциялар</a><a>AR Тапсырмалар</a></div>
+        <div class="ft-col"><h5>Байланыс</h5><a>akerke&#64;mail.ru</a><a>Астана, Қазақстан</a></div>
+      </div>
+      <div class="ft-btm"><p>© 2026 E-Dual.kz</p><p>Барлық құқықтар қорғалған</p></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ════ LOGIN MODAL ════ -->
+<div id="OV-LOGIN" class="ov" onclick="if(event.target===this)hideLogin()">
+  <div class="modal">
+    <button class="modal-x" onclick="hideLogin()">✕</button>
+    <div class="mh"><h2>Платформаға кіру</h2><p>E-Dual.kz аккаунтыңызға кіріңіз</p></div>
+    <div class="mb">
+      <div class="ibox">💡 Логин мен пароль Әкімші тарапынан поштаңызға жіберіледі.</div>
+      <div class="fg"><label>Электрондық пошта</label><input type="email" id="F-EM" placeholder="siz@mail.com"></div>
+      <div class="fg"><label>Құпия сөз</label><input type="password" id="F-PW" placeholder="••••••••"></div>
+      <div class="ebox" id="F-ERR"></div>
+      <button class="btn btn-blue btn-full" onclick="doLogin()">Кіру →</button>
+
+      <div class="demo-wrap">
+        <div class="demo-lbl">🔑 Демо аккаунттар — бір шерту</div>
+        <div class="demo-item" onclick="setDemo(0)">
+          <div class="di-l"><div class="di-ic" style="background:#eef0ff">👨‍🎓</div><div><div class="di-name">Студент</div><div class="di-info">student · student2024</div></div></div>
+          <div class="di-r">Толтыру →</div>
+        </div>
+        <div class="demo-item" onclick="setDemo(1)">
+          <div class="di-l"><div class="di-ic" style="background:#f3e8ff">👩‍🏫</div><div><div class="di-name">Оқытушы</div><div class="di-info">teacher · teacher2024</div></div></div>
+          <div class="di-r" style="color:#7c3aed">Толтыру →</div>
+        </div>
+        <div class="demo-item" onclick="setDemo(2)">
+          <div class="di-l"><div class="di-ic" style="background:#dcfce7">⚙️</div><div><div class="di-name">Әкімші (Аkerke)</div><div class="di-info">admin · admin2024</div></div></div>
+          <div class="di-r" style="color:#22c55e">Толтыру →</div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:14px;font-size:13px;color:#8b93b5">Аккаунт жоқ па? <a onclick="hideLogin();showReq()" style="color:#4f6ef7;font-weight:800;cursor:pointer">Тіркелу сұрауы →</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ REQUEST MODAL ════ -->
+<div id="OV-REQ" class="ov" onclick="if(event.target===this)hideReq()">
+  <div class="modal">
+    <button class="modal-x" onclick="hideReq()">✕</button>
+    <div class="mh" style="background:linear-gradient(135deg,#22c55e,#0ea5e9)"><h2>Тіркелу сұрауы</h2><p>Сұрау Аkerke-ге жіберіледі</p></div>
+    <div class="mb" id="REQ-BODY">
+      <div style="background:#fef9c3;border:1px solid #fcd34d;border-radius:10px;padding:11px 14px;font-size:13px;color:#92400e;margin-bottom:16px;font-weight:600;line-height:1.5">
+        📬 Сіздің сұрауыңыз растаған соң логин мен пароль поштаңызға келеді.
+      </div>
+      <div class="fg"><label>Аты-жөні</label><input type="text" id="R-NM" placeholder="Толық атыңыз"></div>
+      <div class="fg"><label>Электрондық пошта</label><input type="email" id="R-EM" placeholder="siz@mail.com"></div>
+      <div class="fg"><label>Рөлі</label>
+        <select id="R-RL"><option value="student">👨‍🎓 Студент</option><option value="teacher">👩‍🏫 Оқытушы</option></select>
+      </div>
+      <div class="fg"><label>Хабарлама (міндетті емес)</label><input type="text" id="R-MSG" placeholder="Топ, мектеп, ескертпе..."></div>
+      <div class="ebox" id="R-ERR"></div>
+      <button class="btn btn-green btn-full" onclick="doRequest()">📨 Сұрау жіберу</button>
+      <div style="text-align:center;margin-top:12px;font-size:13px;color:#8b93b5">Аккаунт бар ма? <a onclick="hideReq();showLogin()" style="color:#4f6ef7;font-weight:800;cursor:pointer">← Кіру</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ INVITE MODAL ════ -->
+<div id="OV-INV" class="ov" onclick="if(event.target===this)hideInv()">
+  <div class="modal">
+    <button class="modal-x" onclick="hideInv()">✕</button>
+    <div class="mh" style="background:linear-gradient(135deg,#22c55e,#0ea5e9)"><h2>Пайдаланушы тіркеу</h2><p>Пароль автоматты жасалады</p></div>
+    <div class="mb">
+      <div class="fg"><label>Аты-жөні</label><input type="text" id="I-NM" placeholder="Толық аты-жөні"></div>
+      <div class="fg"><label>Электрондық пошта</label><input type="email" id="I-EM" placeholder="user@mail.com"></div>
+      <div class="fg"><label>Рөлі</label><select id="I-RL"><option value="student">👨‍🎓 Студент</option><option value="teacher">👩‍🏫 Оқытушы</option></select></div>
+      <div class="fg"><label>Пән</label><select id="I-SJ"><option value="both">Екеуі де</option><option value="web">WEB Бағдарламалау</option><option value="info">Информатика</option></select></div>
+      <button class="btn btn-green btn-full" onclick="doInvite()">✅ Тіркеу</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════ DASHBOARD ════ -->
+<div id="DASH" style="display:none">
+  <div class="sidebar" id="SB">
+    <div class="sb-logo"><div class="logo">E-<b>Dual</b>.kz</div></div>
+    <div class="ns">Негізгі</div>
+    <div class="ni on" id="ni-home" onclick="gP('home',this)"><span class="ni-ic">🏠</span>Басты бет</div>
+    <div class="ni" id="ni-course" onclick="gP('course',this)"><span class="ni-ic">📚</span>Пәндерім</div>
+    <div class="ni" id="ni-fb" onclick="gP('fb',this)"><span class="ni-ic">💬</span>Кері байланыс</div>
+    <div class="ns">Оқу</div>
+    <div class="ni" id="ni-exam" onclick="gP('exam',this)"><span class="ni-ic">📋</span>Тест / Емтихан</div>
+    <div class="ni" id="ni-ach" onclick="gP('ach',this)"><span class="ni-ic">🏅</span>Жетістіктер</div>
+    <div class="ni" id="ni-cert" onclick="gP('cert',this)"><span class="ni-ic">📜</span>Сертификат</div>
+    <div class="ns" id="NS-T">Оқытушы</div>
+    <div class="ni" id="ni-teach" onclick="gP('teach',this)"><span class="ni-ic">✏️</span>Менің сабақтарым</div>
+    <div class="ns" id="NS-A">Басқару</div>
+    <div class="ni" id="ni-adm" onclick="gP('adm',this)"><span class="ni-ic">⚙️</span>Әкімші панелі</div>
+    <div class="ni" id="ni-studs" onclick="gP('studs',this)"><span class="ni-ic">👥</span>Студенттер</div>
+    <div class="ns">Жүйе</div>
+    <div class="ni" id="ni-notif" onclick="gP('notif',this)"><span class="ni-ic">🔔</span>Хабарламалар<span class="ni-b" id="NB">3</span></div>
+    <div class="sb-bot">
+      <div class="usr" onclick="logout()">
+        <div class="ava" id="SB-AV">А</div>
+        <div><div class="un" id="SB-NM">...</div><div class="ur" id="SB-RL">Студент</div></div>
+        <span style="font-size:12px;color:#8b93b5;margin-left:auto">⏏</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:10px">
+        <button id="SB-BTN" onclick="toggleSB()" style="display:none;width:32px;height:32px;border-radius:8px;background:#fff;border:1.5px solid #e2e6f3;align-items:center;justify-content:center;cursor:pointer;font-size:16px">☰</button>
+        <div class="tb-t" id="TB-T">Басты бет</div>
+      </div>
+      <div class="tb-r">
+        <div class="ib" onclick="gP('notif')">🔔<div class="reddot"></div></div>
+        <div class="ava" id="TOP-AV" onclick="logout()" style="cursor:pointer">А</div>
+      </div>
+    </div>
+
+    <!-- HOME -->
+    <div class="pnl on" id="pnl-home">
+      <div class="wel">
+        <div class="wt">
+          <h2>Сәлем, <span id="W-NM">Студент</span>! 👋</h2>
+          <p>Бүгін де жаңа нәрсе үйренудің уақыты.</p>
+          <div class="wtags"><span class="wtag">🌐 WEB</span><span class="wtag">💻 Информатика</span></div>
+        </div>
+        <div class="wst">
+          <div class="ws"><span id="W-PTS">🏆 340 ұпай</span></div>
+          <div class="ws"><span id="W-PRG">📈 7/15 тақырып</span></div>
+        </div>
+      </div>
+      <div class="sg">
+        <div class="sc"><div class="sc-ic" style="background:#eef0ff">📚</div><div class="sc-n" style="color:#4f6ef7">2</div><div class="sc-l">Белсенді пән</div><div class="sc-ch">↑ WEB + Информатика</div></div>
+        <div class="sc"><div class="sc-ic" style="background:#e0f5ff">🎬</div><div class="sc-n" style="color:#0ea5e9">8</div><div class="sc-l">Аяқталған сабақ</div><div class="sc-ch">↑ Осы аптада +3</div></div>
+        <div class="sc"><div class="sc-ic" style="background:#dcfce7">✅</div><div class="sc-n" style="color:#22c55e">5</div><div class="sc-l">Тапсырмалар</div><div class="sc-ch">↑ 5/30 орындалды</div></div>
+        <div class="sc"><div class="sc-ic" style="background:#fef9c3">🏆</div><div class="sc-n" style="color:#f59e0b" id="H-PTS">340</div><div class="sc-l">Жинақталған ұпай</div><div class="sc-ch">↑ +40 бүгін</div></div>
+      </div>
+      <div class="two">
+        <div class="card">
+          <div class="card-h"><h3>📊 Оқу прогресі</h3><a onclick="gP('course')">Барлығы →</a></div>
+          <div class="pi"><div class="pl"><span>🌐 WEB</span><span>7/15</span></div><div class="pb"><div class="pf pf-b" style="width:47%"></div></div></div>
+          <div class="pi"><div class="pl"><span>💻 Информатика</span><span>5/15</span></div><div class="pb"><div class="pf pf-p" style="width:33%"></div></div></div>
+          <div class="pi"><div class="pl"><span>📝 Тапсырмалар</span><span>5/30</span></div><div class="pb"><div class="pf" style="width:17%;background:linear-gradient(90deg,#22c55e,#4ade80)"></div></div></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>🕐 Соңғы белсенділік</h3></div>
+          <div class="ai"><div class="a-ic">🌐</div><div class="at"><strong>HTML видеосын аяқтады</strong><p>WEB • Тақырып 1</p></div><div class="a-tm">2 сағ</div></div>
+          <div class="ai"><div class="a-ic">✅</div><div class="at"><strong>CSS тапсырмасы: 90/100</strong><p>Тақырып 2</p></div><div class="a-tm">Кеше</div></div>
+          <div class="ai"><div class="a-ic">🥽</div><div class="at"><strong>AR тапсырма орындалды</strong><p>Blippar • Информатика</p></div><div class="a-tm">2 күн</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COURSE -->
+    <div class="pnl" id="pnl-course">
+      <div class="course-layout">
+        <div class="cs" id="CS-SB"></div>
+        <div class="cm" id="CS-MAIN">
+          <div style="text-align:center;padding:72px 32px;color:#8b93b5">
+            <div style="font-size:56px;margin-bottom:16px">📚</div>
+            <h3 style="font-size:17px;font-weight:800;color:#4b5575;margin-bottom:7px">Сол жақтан тақырып таңдаңыз</h3>
+            <p style="font-size:14px">Барлық тақырыптар, сабақтар мен тапсырмалар</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEEDBACK -->
+    <div class="pnl" id="pnl-fb">
+      <div class="fbw">
+        <h3>✍️ Пікір / Сұрақ жазу</h3>
+        <div class="stars" id="STARS"><span class="st" onclick="setStar(1)">⭐</span><span class="st" onclick="setStar(2)">⭐</span><span class="st" onclick="setStar(3)">⭐</span><span class="st" onclick="setStar(4)">⭐</span><span class="st" onclick="setStar(5)">⭐</span></div>
+        <div class="fr2" style="margin-bottom:12px">
+          <div class="fg"><label>Пән</label><select id="FB-SJ"><option>WEB Бағдарламалау</option><option>Информатика</option></select></div>
+          <div class="fg"><label>Тақырып</label><select id="FB-TP"><option>Жалпы</option><option>Видеосабақ</option><option>Тапсырма</option></select></div>
+        </div>
+        <div class="fg"><label>Хабарлама</label><textarea id="FB-MSG" placeholder="Сұрағыңызды немесе ұсынысыңызды жазыңыз..." style="width:100%;padding:10px 13px;background:#f5f7ff;border:1.5px solid #e2e6f3;border-radius:10px;color:#1a1f3c;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;outline:none;resize:none;min-height:76px"></textarea></div>
+        <button class="btn btn-blue btn-sm" onclick="sendFb()">Жіберу →</button>
+      </div>
+      <div class="fbl" id="FB-LIST"></div>
+    </div>
+
+    <!-- EXAM -->
+    <div class="pnl" id="pnl-exam">
+      <div id="EXAM-LIST-WRAP">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:22px">
+          <div><h2 style="font-size:20px;font-weight:900;margin-bottom:3px">📋 Тест / Емтихан</h2><p style="font-size:13px;color:#8b93b5">Пән бойынша білімді тексер</p></div>
+        </div>
+        <div class="exam-list" id="EXAM-LIST"></div>
+      </div>
+      <div id="EXAM-RUN" style="display:none"></div>
+    </div>
+
+    <!-- ACHIEVEMENTS -->
+    <div class="pnl" id="pnl-ach">
+      <h2 style="font-size:20px;font-weight:900;margin-bottom:5px">🏅 Жетістіктер</h2>
+      <p style="font-size:13px;color:#8b93b5;margin-bottom:24px">Оқу барысында жинаған жетістіктеріңіз</p>
+      <div id="ACH-WRAP"></div>
+    </div>
+
+    <!-- CERT -->
+    <div class="pnl" id="pnl-cert">
+      <h2 style="font-size:20px;font-weight:900;margin-bottom:5px">📜 Сертификат</h2>
+      <p style="font-size:13px;color:#8b93b5;margin-bottom:24px">Пәнді аяқтаған соң ресми сертификат алыңыз</p>
+      <div id="CERT-WRAP"></div>
+    </div>
+
+    <!-- TEACHER -->
+    <div class="pnl" id="pnl-teach">
+      <div class="tform">
+        <h3>➕ Жаңа сабақ қосу</h3>
+        <div class="fr2" style="margin-bottom:12px">
+          <div class="fg"><label>Пән</label><select id="T-SJ"><option value="web">WEB Бағдарламалау</option><option value="info">Информатика</option></select></div>
+          <div class="fg"><label>Тақырып №</label><select id="T-TN"></select></div>
+        </div>
+        <div class="fg"><label>Сабақ атауы</label><input type="text" id="T-TL" placeholder="Сабақтың атын жазыңыз..."></div>
+        <div class="fg"><label>Сабақ түрі</label><select id="T-TP" onchange="tToggle()"><option value="video">🎬 Видеосабақ</option><option value="lecture">📖 Лекция</option><option value="task">📝 Тапсырма</option></select></div>
+        <div id="TF-V"><div class="fg"><label>YouTube сілтемесі</label><input type="url" id="T-VU" placeholder="https://youtube.com/watch?v=..."></div><div class="fg"><label>Сипаттама</label><input type="text" id="T-VD" placeholder="Бұл видеода не үйренеміз..."></div></div>
+        <div id="TF-L" style="display:none"><div class="fg"><label>Лекция мазмұны</label><textarea id="T-LT" placeholder="Лекция мәтінін жазыңыз..." style="width:100%;min-height:120px;resize:vertical;padding:11px 13px;background:#f5f7ff;border:1.5px solid #e2e6f3;border-radius:10px;color:#1a1f3c;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;outline:none"></textarea></div></div>
+        <div id="TF-T" style="display:none">
+          <div class="fg"><label>Тапсырма сұрағы</label><input type="text" id="T-TQ" placeholder="Тапсырма сұрағын жазыңыз..."></div>
+          <div class="fg"><label>Нұсқаулық</label><textarea id="T-TD" placeholder="Орындау нұсқаулығы..." style="width:100%;min-height:60px;resize:none;padding:10px 13px;background:#f5f7ff;border:1.5px solid #e2e6f3;border-radius:10px;color:#1a1f3c;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;outline:none"></textarea></div>
+          <div class="fr2">
+            <div class="fg"><label>Тапсырма түрі</label><select id="T-TT"><option value="code">💻 Код (автотексеру)</option><option value="quiz">❓ Тест</option><option value="text">✏️ Жазбаша</option><option value="ar">🥽 AR Blippar</option></select></div>
+            <div class="fg"><label>Дұрыс жауап / AR сілтемесі</label><input type="text" id="T-TA" placeholder="Жауап немесе сілтеме..."></div>
+          </div>
+        </div>
+        <button class="btn btn-green btn-sm" onclick="addLesson()">✓ Сабақты қосу</button>
+      </div>
+      <h3 style="font-size:14px;font-weight:900;margin-bottom:13px">📚 Менің сабақтарым</h3>
+      <div class="mls" id="MY-LS"></div>
+    </div>
+
+    <!-- ADMIN -->
+    <div class="pnl" id="pnl-adm">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:22px">
+        <div><h2 style="font-size:20px;font-weight:900;margin-bottom:3px">Әкімші Панелі</h2><p style="font-size:12px;color:#8b93b5">E-Dual.kz</p></div>
+        <button class="add-u" onclick="showInv()">+ Пайдаланушы тіркеу</button>
+      </div>
+      <div class="adm-tabs">
+        <button class="atb on" onclick="aTab('users',this)">👥 Пайдаланушылар</button>
+        <button class="atb" onclick="aTab('pend',this)">⏳ Тіркелу сұраулары <span id="PC" style="background:#ef4444;color:#fff;padding:1px 6px;border-radius:100px;font-size:10px;margin-left:3px">2</span></button>
+        <button class="atb" onclick="aTab('afb',this)">💬 Пікірлер</button>
+      </div>
+      <div id="AT-USERS" class="tw"><table><thead><tr><th>Пайдаланушы</th><th>Рөлі</th><th>Пән</th><th>Прогрес</th><th>Күйі</th><th>Әрекет</th></tr></thead><tbody id="ADM-TB"></tbody></table></div>
+      <div id="AT-PEND" style="display:none">
+        <div style="background:#fef9c3;border:1px solid #fcd34d;border-radius:var(--r);padding:13px 16px;margin-bottom:18px;font-size:13px;color:#92400e;font-weight:600">📬 Тіркелу сұраулары. Растаған соң пароль экранда көрсетіледі.</div>
+        <div id="PEND-LIST"></div>
+      </div>
+      <div id="AT-AFB" style="display:none"><div class="fbl" id="ADM-FB"></div></div>
+    </div>
+
+    <!-- STUDENTS -->
+    <div class="pnl" id="pnl-studs">
+      <div class="tw"><table><thead><tr><th>Студент</th><th>Пән</th><th>Прогрес</th><th>Тапсырмалар</th><th>Ұпай</th><th>Күйі</th></tr></thead><tbody id="STUD-TB"></tbody></table></div>
+    </div>
+
+    <!-- NOTIF -->
+    <div class="pnl" id="pnl-notif">
+      <div class="nl" id="NOTIF-LIST"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="TOAST"></div>
+
+<script>
+// ═══════ DATA ═══════
+var WT=['HTML Негіздері','CSS Стильдеу','JavaScript Негіздері','DOM Манипуляция','ES6+ Мүмкіндіктер','React Фреймворк','React Hooks','Node.js Негіздері','Express.js','REST API','SQL Деректер Базасы','Git & GitHub','Responsive Design','Веб Қауіпсіздік','Deployment'];
+var IT=['Алгоритмдер','Python Негіздері','ООП Концепциялары','Деректер Базасы','SQL Сұраулары','Желілер Негіздері','Операциялық Жүйелер','Киберқауіпсіздік','Бұлтты Есептеу','ЖИ Негіздері','Машиналық Оқыту','Ақпараттық Жүйелер','Микропроцессорлар','Мобильді Бағдарламалау','Big Data'];
+
+var USERS=(function(){
+  var d='e-dual.kz';
+  return [
+    {id:1,name:'Айдана Мәди',    em:'student@'+d,pw:'student2024',role:'student',subj:'web', prog:7,tasks:5,pts:340,color:'#4f6ef7'},
+    {id:2,name:'Жанара Ибраева', em:'teacher@'+d,pw:'teacher2024',role:'teacher',subj:'both',prog:0,tasks:0,pts:0,  color:'#6366f1'},
+    {id:3,name:'Аkerke Әкімші',  em:'admin@'+d,  pw:'admin2024',  role:'admin',  subj:'both',prog:0,tasks:0,pts:0,  color:'#22c55e'},
+    {id:4,name:'Нұрлан Бекенов', em:'nurlan@'+d, pw:'nurlan2024', role:'student',subj:'info',prog:5,tasks:3,pts:210,color:'#f97316'},
+    {id:5,name:'Дина Сейіт',     em:'dina@'+d,   pw:'dina2024',   role:'student',subj:'both',prog:12,tasks:9,pts:580,color:'#0ea5e9'},
+  ];
+})();
+
+var PENDING=[
+  {id:10,name:'Сәкен Оразов',   em:'saken@mail.kz',  role:'student',msg:'Топ: 11-А',            date:'20.03.2026'},
+  {id:11,name:'Мадина Ахметова',em:'madina@mail.kz', role:'teacher',msg:'Информатика оқытушысы',date:'19.03.2026'},
+];
+
+var LESSONS=[
+  {id:1,subj:'web',top:1,type:'video',  title:'HTML — Кіріспе видео',    desc:'HTML тілінің тарихы және негізгі тегтер',url:'',teacher:'Жанара Ибраева'},
+  {id:2,subj:'web',top:1,type:'lecture',title:'HTML тегтері нұсқаулық',  content:'<h3>HTML дегеніміз не?</h3><p>HTML — веб-беттерді жасауға арналған белгілеу тілі.</p><h3>Негізгі тегтер</h3><ul><li><code>&lt;html&gt;</code> — тамыр элемент</li><li><code>&lt;head&gt;</code> — мета деректер</li><li><code>&lt;body&gt;</code> — мазмұн</li><li><code>&lt;h1&gt;-&lt;h6&gt;</code> — тақырыптар</li><li><code>&lt;p&gt;</code> — параграф</li></ul><pre>&lt;!DOCTYPE html&gt;\n&lt;html&gt;\n  &lt;head&gt;&lt;title&gt;Бетім&lt;/title&gt;&lt;/head&gt;\n  &lt;body&gt;\n    &lt;h1&gt;Сәлем!&lt;/h1&gt;\n  &lt;/body&gt;\n&lt;/html&gt;</pre>',teacher:'Жанара Ибраева'},
+  {id:3,subj:'web',top:1,type:'task',   title:'HTML Тапсырма',           q:'DOCTYPE декларациясын жазыңыз',tdesc:'Кодта &lt;!DOCTYPE html&gt; болуы керек.',ttype:'code',ans:'<!DOCTYPE html>',teacher:'Жанара Ибраева'},
+  {id:4,subj:'web',top:2,type:'video',  title:'CSS Негіздері — видео',   desc:'CSS каскадтық стиль парақтарына кіріспе',url:'',teacher:'Жанара Ибраева'},
+  {id:5,subj:'web',top:2,type:'lecture',title:'CSS Селекторлар',          content:'<h3>CSS дегеніміз не?</h3><p>CSS — HTML элементтеріне стиль беретін тіл.</p><ul><li>Элемент: <code>p { color: red; }</code></li><li>Класс: <code>.btn { padding: 10px; }</code></li><li>ID: <code>#header { background: blue; }</code></li></ul><pre>body {\n  background-color: #f5f5f5;\n  font-family: sans-serif;\n  margin: 0;\n}</pre>',teacher:'Жанара Ибраева'},
+  {id:6,subj:'web',top:2,type:'task',   title:'CSS Тапсырма',            q:'background-color қасиетін қолданыңыз',tdesc:'Кодта background-color болуы керек.',ttype:'code',ans:'background-color',teacher:'Жанара Ибраева'},
+  {id:7,subj:'info',top:1,type:'video', title:'Алгоритм — Кіріспе',      desc:'Алгоритм және оның қасиеттері',url:'',teacher:'Жанара Ибраева'},
+  {id:8,subj:'info',top:1,type:'lecture',title:'Алгоритм Негіздері',      content:'<h3>Алгоритм дегеніміз не?</h3><p>Алгоритм — белгілі есепті шешу үшін нақты нұсқаулар тізбегі.</p><ul><li><strong>Анықтылық</strong> — нақты нұсқаулар</li><li><strong>Ақырлылық</strong> — соңы болуы керек</li><li><strong>Нәтижелілік</strong> — шешім беруі керек</li></ul><pre>def factorial(n):\n    if n == 0:\n        return 1\n    return n * factorial(n-1)\n\nprint(factorial(5))  # 120</pre>',teacher:'Жанара Ибраева'},
+  {id:9,subj:'info',top:1,type:'task',  title:'Python Тапсырма',          q:'print() функциясын қолданыңыз',tdesc:'Кодта print сөзі болуы керек.',ttype:'code',ans:'print',teacher:'Жанара Ибраева'},
+  {id:10,subj:'info',top:1,type:'task', title:'AR Тапсырма',              q:'AR арқылы алгоритм схемасын қараңыз',tdesc:'Blippar платформасындағы AR тапсырманы орындаңыз.',ttype:'ar',arlink:'https://experience.blippar.com',teacher:'Жанара Ибраева'},
+];
+
+var FEEDBACK=[
+  {id:1,from:'Айдана Мәди',time:'2 сағат бұрын',subj:'WEB Бағдарламалау',msg:'CSS лекциясы өте жақсы! Рахмет.',rating:5,reply:'Рахмет! Келесі тақырып та қызықты болады.'},
+  {id:2,from:'Нұрлан Бекенов',time:'Кеше',subj:'Информатика',msg:'Алгоритм тапсырмасы қиын болды, мысал қосса жақсы болар еді.',rating:3,reply:''},
+];
+
+var NOTIFS=[
+  {id:1,txt:'🎬 JavaScript видеосабағы қосылды',det:'WEB • Тақырып 3',time:'30 мин',r:false},
+  {id:2,txt:'📝 Тапсырма мерзімі жақындады',det:'CSS тапсырмасы 2 күннен кейін',time:'2 сағ',r:false},
+  {id:3,txt:'✅ Тапсырма бағаланды',det:'HTML тапсырмасы 95/100',time:'Кеше',r:false},
+  {id:4,txt:'💬 Жаңа жауап',det:'Оқытушы пікіріңізге жауап берді',time:'2 күн',r:true},
+];
+
+// ── STATE ──
+var CU=null, DONE=new Set([1,2]), FB_STAR=0;
+var EXAM_DATA=[], EXAM_ANS=[], EXAM_TMR=null, EXAM_LEFT=0, EXAM_CUR=null;
+var DONE_EXAMS={};
+var ACHS=[
+  {id:'a1',em:'🎬',title:'Алғашқы сабақ',    desc:'Алғашқы видеосабақты аяқтадыңыз',badge:'at-b',on:true},
+  {id:'a2',em:'✅',title:'Алғашқы тапсырма', desc:'Алғашқы тапсырманы орындадыңыз',badge:'at-b',on:true},
+  {id:'a3',em:'🥽',title:'AR Зерттеуші',      desc:'AR тапсырмасын орындадыңыз',badge:'at-s',on:true},
+  {id:'a4',em:'🌐',title:'WEB Маманы',        desc:'WEB тестін сәтті тапсырдыңыз',badge:'at-g',on:false},
+  {id:'a5',em:'💻',title:'Информатика Маманы',desc:'Информатика тестін тапсырдыңыз',badge:'at-g',on:false},
+  {id:'a6',em:'💯',title:'Тамаша нәтиже',     desc:'Тестте 100% алдыңыз',badge:'at-g',on:false},
+  {id:'a7',em:'📚',title:'5 сабақ',            desc:'5 сабақты аяқтадыңыз',badge:'at-s',on:true},
+  {id:'a8',em:'🚀',title:'10 сабақ',           desc:'10 сабақты аяқтадыңыз',badge:'at-g',on:false},
+  {id:'a9',em:'💬',title:'Пікір жазды',        desc:'Бірінші пікіріңізді жаздыңыз',badge:'at-b',on:false},
+  {id:'a10',em:'⭐',title:'200 ұпай',          desc:'200 ұпай жинадыңыз',badge:'at-s',on:true},
+  {id:'a11',em:'🏆',title:'500 ұпай',          desc:'500 ұпай жинадыңыз',badge:'at-g',on:false},
+  {id:'a12',em:'🎓',title:'Сертификат',        desc:'Бірінші сертификат алдыңыз',badge:'at-g',on:false},
+];
+
+var EXAM_BANK=[
+  {id:1,title:'WEB — HTML/CSS Тест',subj:'web',desc:'HTML және CSS негіздері',time:600,pass:70,icon:'🌐',bg:'#eef0ff',
+   qs:[
+    {q:'HTML тегі қай тегтен басталады?',opts:['&lt;html&gt;','&lt;start&gt;','&lt;head&gt;','&lt;body&gt;'],ans:0},
+    {q:'CSS background-color нені береді?',opts:['Мәтін түсі','Фон түсі','Шрифт өлшемі','Жиек'],ans:1},
+    {q:'HTML тақырып тегі қайсы?',opts:['&lt;title&gt;','&lt;h1&gt;','&lt;header&gt;','&lt;p&gt;'],ans:1},
+    {q:'DOCTYPE не үшін?',opts:['CSS стилі','HTML версиясы','JavaScript','Сурет'],ans:1},
+    {q:'CSS font-size нені береді?',opts:['Фон','Жиек','Шрифт өлшемі','Туралау'],ans:2},
+    {q:'Сілтеме тегі қайсы?',opts:['&lt;link&gt;','&lt;a&gt;','&lt;ref&gt;','&lt;url&gt;'],ans:1},
+    {q:'&lt;p&gt; тегі не үшін?',opts:['Параграф','Сурет','Кесте','Форма'],ans:0},
+    {q:'CSS "#main" нені таңдайды?',opts:['Класс','ID','Тег','Барлығы'],ans:1},
+    {q:'Сурет қосу тегі?',opts:['&lt;picture&gt;','&lt;image&gt;','&lt;img&gt;','&lt;src&gt;'],ans:2},
+    {q:'CSS margin нені береді?',opts:['Ішкі кеңістік','Сыртқы кеңістік','Жиек','Фон'],ans:1},
+  ]},
+  {id:2,title:'WEB — JavaScript Тест',subj:'web',desc:'JavaScript негіздері',time:600,pass:70,icon:'⚡',bg:'#fef9c3',
+   qs:[
+    {q:'JS айнымалы жариялау кілт сөзі?',opts:['var','let','const','Барлығы дұрыс'],ans:3},
+    {q:'console.log() не істейді?',opts:['Сақтайды','Консольге шығарады','Шақырады','Цикл'],ans:1},
+    {q:'typeof 42 нәтижесі?',opts:["'integer'","'number'","'int'","'float'"],ans:1},
+    {q:'Array бірінші элемент индексі?',opts:['1','0','-1','null'],ans:1},
+    {q:'=== нені тексереді?',opts:['Тек мән','Мән мен тип','Тек тип','Ешнәрсе'],ans:1},
+    {q:'alert() не шығарады?',opts:['Консольге','Popup','Файлға','HTML'],ans:1},
+    {q:'for цикл не істейді?',opts:['Шарт','Қайталайды','Функция','Масив'],ans:1},
+    {q:'null vs undefined?',opts:['Бірдей','null бос, undefined жарияланбаған','undefined жоқ','null жоқ'],ans:1},
+    {q:'Function ашу жақшасы?',opts:['{}','[]','()','<>'],ans:2},
+    {q:'JSON дегеніміз?',opts:['Тіл','Деректер форматы','Фреймворк','Библиотека'],ans:1},
+  ]},
+  {id:3,title:'Информатика — Алгоритмдер Тест',subj:'info',desc:'Алгоритмдер және деректер құрылымы',time:600,pass:70,icon:'💻',bg:'#f3e8ff',
+   qs:[
+    {q:'Алгоритм дегеніміз?',opts:['Бағдарлама тілі','Нұсқаулар тізбегі','Деректер базасы','Компьютер'],ans:1},
+    {q:'Python print() не істейді?',opts:['Сақтайды','Экранға шығарады','Өшіреді','Есептейді'],ans:1},
+    {q:'Stack деректер құрылымы?',opts:['FIFO','LIFO','Ретсіз','Сұрыпталған'],ans:1},
+    {q:'SQL SELECT не істейді?',opts:['Жояды','Деректер алады','Жаңартады','Қосады'],ans:1},
+    {q:'Python list нені білдіреді?',opts:['Сан','Мәтін','Тізім','Сөздік'],ans:2},
+    {q:'for цикл Python-да?',opts:['for i in range():','foreach i','loop i','repeat i'],ans:0},
+    {q:'Рекурсия дегеніміз?',opts:['Цикл','Функция өзін шақыруы','Масив','Класс'],ans:1},
+    {q:'O(n) нотациясы?',opts:['Тұрақты','Сызықтық','Квадраттық','Логарифмдік'],ans:1},
+    {q:'Binary search неде?',opts:['Ретсіз массивте','Сұрыпталған массивте','Тізімде','Ешбірі'],ans:1},
+    {q:'if __name__ == "__main__" не үшін?',opts:['Импорт','Тікелей іске қосылғанда','Класс','Ешнәрсе'],ans:1},
+  ]},
+];
+
+// ═══════ MODAL ═══════
+function showLogin(){document.getElementById('OV-LOGIN').classList.add('show');}
+function hideLogin(){document.getElementById('OV-LOGIN').classList.remove('show');}
+function showReq(){
+  // reset form
+  var b=document.getElementById('REQ-BODY');
+  b.innerHTML='<div style="background:#fef9c3;border:1px solid #fcd34d;border-radius:10px;padding:11px 14px;font-size:13px;color:#92400e;margin-bottom:16px;font-weight:600;line-height:1.5">📬 Сіздің сұрауыңыз растаған соң логин мен пароль поштаңызға келеді.</div>'
+  +'<div class="fg"><label>Аты-жөні</label><input type="text" id="R-NM" placeholder="Толық атыңыз"></div>'
+  +'<div class="fg"><label>Электрондық пошта</label><input type="email" id="R-EM" placeholder="siz@mail.com"></div>'
+  +'<div class="fg"><label>Рөлі</label><select id="R-RL"><option value="student">👨‍🎓 Студент</option><option value="teacher">👩‍🏫 Оқытушы</option></select></div>'
+  +'<div class="fg"><label>Хабарлама</label><input type="text" id="R-MSG" placeholder="Топ, мектеп, ескертпе..."></div>'
+  +'<div class="ebox" id="R-ERR"></div>'
+  +'<button class="btn btn-green btn-full" onclick="doRequest()">📨 Сұрау жіберу</button>'
+  +'<div style="text-align:center;margin-top:12px;font-size:13px;color:#8b93b5">Аккаунт бар ма? <a onclick="hideReq();showLogin()" style="color:#4f6ef7;font-weight:800;cursor:pointer">← Кіру</a></div>';
+  document.getElementById('OV-REQ').classList.add('show');
+}
+function hideReq(){document.getElementById('OV-REQ').classList.remove('show');}
+function showInv(){document.getElementById('OV-INV').classList.add('show');}
+function hideInv(){document.getElementById('OV-INV').classList.remove('show');}
+
+// ═══════ DEMO FILL ═══════
+function setDemo(i){
+  var creds=[
+    {em:'student@e-dual.kz',pw:'student2024'},
+    {em:'teacher@e-dual.kz',pw:'teacher2024'},
+    {em:'admin@e-dual.kz',  pw:'admin2024'},
+  ];
+  var c=creds[i];
+  var fe=document.getElementById('F-EM');
+  var fp=document.getElementById('F-PW');
+  if(fe) fe.value=c.em;
+  if(fp) fp.value=c.pw;
+  var er=document.getElementById('F-ERR');
+  if(er) er.style.display='none';
+  [fe,fp].forEach(function(el){
+    if(!el) return;
+    el.style.borderColor='#22c55e';
+    el.style.background='#dcfce7';
+    setTimeout(function(){el.style.borderColor='';el.style.background='';},1500);
+  });
+}
+
+// ═══════ LOGIN ═══════
+function doLogin(){
+  var fe=document.getElementById('F-EM');
+  var fp=document.getElementById('F-PW');
+  var er=document.getElementById('F-ERR');
+  if(!fe||!fp) return;
+  var em=fe.value.trim().toLowerCase();
+  var pw=fp.value.trim();
+  if(!em){showErr(er,'⚠️ Email жазыңыз');return;}
+  if(!pw){showErr(er,'⚠️ Паролді жазыңыз');return;}
+  var u=null;
+  for(var i=0;i<USERS.length;i++){
+    if(USERS[i].em.toLowerCase()===em && USERS[i].pw===pw){u=USERS[i];break;}
+  }
+  // keyword fallback
+  if(!u){
+    if(em.indexOf('student')>=0 && pw==='student2024'){for(var i=0;i<USERS.length;i++){if(USERS[i].role==='student'){u=USERS[i];break;}}}
+    else if(em.indexOf('teacher')>=0 && pw==='teacher2024'){for(var i=0;i<USERS.length;i++){if(USERS[i].role==='teacher'){u=USERS[i];break;}}}
+    else if(em.indexOf('admin')>=0 && pw==='admin2024'){for(var i=0;i<USERS.length;i++){if(USERS[i].role==='admin'){u=USERS[i];break;}}}
+  }
+  if(!u){showErr(er,'❌ Email немесе пароль қате');return;}
+  er.style.display='none';
+  CU=u;
+  hideLogin();
+  enterDash();
+}
+
+// ═══════ REGISTER REQUEST ═══════
+function doRequest(){
+  var nm=document.getElementById('R-NM');
+  var em=document.getElementById('R-EM');
+  var rl=document.getElementById('R-RL');
+  var msg=document.getElementById('R-MSG');
+  var er=document.getElementById('R-ERR');
+  var nmv=nm?nm.value.trim():'';
+  var emv=em?em.value.trim():'';
+  var rlv=rl?rl.value:'student';
+  var msgv=msg?msg.value:'';
+  if(!nmv){showErr(er,'⚠️ Атыңызды жазыңыз');return;}
+  if(!emv||emv.indexOf('@')<0){showErr(er,'⚠️ Дұрыс email жазыңыз');return;}
+  PENDING.push({id:Date.now(),name:nmv,em:emv,role:rlv,msg:msgv,date:new Date().toLocaleDateString('kk-KZ')});
+  // show success
+  var b=document.getElementById('REQ-BODY');
+  if(b){
+    b.innerHTML='<div style="text-align:center;padding:16px 0">'
+      +'<div style="font-size:60px;margin-bottom:14px">✅</div>'
+      +'<h3 style="font-size:19px;font-weight:900;margin-bottom:9px">Сұрау жіберілді!</h3>'
+      +'<p style="font-size:14px;color:#4b5575;margin-bottom:5px">Сіздің сұрауыңыз <strong>Аkerke</strong>-ге жіберілді.</p>'
+      +'<p style="font-size:13px;color:#8b93b5;margin-bottom:16px">📧 '+emv+'</p>'
+      +'<div style="background:#fef9c3;border:1px solid #fcd34d;border-radius:10px;padding:11px;margin-bottom:18px;font-size:13px;color:#92400e;font-weight:600">⏳ Поштаңызды тексеріңіз — логин мен пароль жіберіледі</div>'
+      +'<button onclick="hideReq()" style="background:linear-gradient(135deg,#4f6ef7,#6366f1);color:#fff;padding:10px 24px;border-radius:10px;border:none;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit">Жабу ✓</button>'
+      +'</div>';
+  }
+  var pc=document.getElementById('PC');
+  if(pc) pc.textContent=PENDING.length;
+}
+
+// ═══════ INVITE ═══════
+function doInvite(){
+  var nm=document.getElementById('I-NM');
+  var em=document.getElementById('I-EM');
+  var rl=document.getElementById('I-RL');
+  var sj=document.getElementById('I-SJ');
+  var nmv=nm?nm.value.trim():'';
+  var emv=em?em.value.trim():'';
+  if(!nmv||!emv){toast('⚠️ Барлық өрістерді толтырыңыз','ter');return;}
+  var pw='edual'+Math.floor(1000+Math.random()*9000);
+  var colors=['#4f6ef7','#6366f1','#7c3aed','#f97316','#0ea5e9','#22c55e'];
+  USERS.push({id:Date.now(),name:nmv,em:emv,pw:pw,role:rl?rl.value:'student',subj:sj?sj.value:'both',prog:0,tasks:0,pts:0,color:colors[Math.floor(Math.random()*colors.length)]});
+  hideInv();
+  // Clear form
+  if(nm) nm.value=''; if(em) em.value='';
+  toast('✅ '+nmv+' тіркелді!','tok');
+  // Show creds
+  setTimeout(function(){
+    if(confirm('✅ Тіркелу сәтті!\n\nАты: '+nmv+'\nEmail: '+emv+'\nПароль: '+pw+'\n\nОсы деректерді студентке жіберіңіз!\nКлипбордқа көшіру үшін OK басыңыз.')){
+      if(navigator.clipboard) navigator.clipboard.writeText('E-Dual.kz кіру:\nEmail: '+emv+'\nПароль: '+pw).catch(function(){});
+    }
+  },300);
+  buildAdmin();buildStuds();
+}
+
+// ═══════ DASH ═══════
+function enterDash(){
+  document.getElementById('LANDING').style.display='none';
+  var d=document.getElementById('DASH');
+  d.style.display='flex';
+  var u=CU;
+  document.getElementById('SB-NM').textContent=u.name;
+  var rn={student:'Студент',teacher:'Оқытушы',admin:'Әкімші'};
+  document.getElementById('SB-RL').textContent=rn[u.role]||'Студент';
+  document.getElementById('W-NM').textContent=u.name.split(' ')[0];
+  document.getElementById('W-PTS').textContent='🏆 '+(u.pts||0)+' ұпай';
+  document.getElementById('W-PRG').textContent='📈 '+(u.prog||0)+'/15 тақырып';
+  document.getElementById('H-PTS').textContent=u.pts||0;
+  var av=u.name[0].toUpperCase();
+  document.getElementById('SB-AV').textContent=av; document.getElementById('SB-AV').style.background=u.color||'#4f6ef7';
+  document.getElementById('TOP-AV').textContent=av; document.getElementById('TOP-AV').style.background=u.color||'#4f6ef7';
+  var isT=u.role==='teacher'||u.role==='admin';
+  var isA=u.role==='admin';
+  document.getElementById('NS-T').style.display=isT?'':'none';
+  document.getElementById('ni-teach').style.display=isT?'':'none';
+  document.getElementById('NS-A').style.display=isA?'':'none';
+  document.getElementById('ni-adm').style.display=isA?'':'none';
+  document.getElementById('ni-studs').style.display=isA?'':'none';
+  // Init topic select
+  var tn=document.getElementById('T-TN');
+  if(tn){tn.innerHTML='';for(var i=1;i<=15;i++){var o=document.createElement('option');o.value=i;o.textContent='Тақырып '+i;tn.appendChild(o);}}
+  buildCourse();buildFb();buildTeacher();buildAdmin();buildStuds();buildNotifs();
+  // Mobile
+  var sbtn=document.getElementById('SB-BTN');
+  if(sbtn && window.innerWidth<=900) sbtn.style.display='flex';
+}
+
+function logout(){
+  document.getElementById('DASH').style.display='none';
+  document.getElementById('LANDING').style.display='block';
+  CU=null;
+}
+
+function gP(id,el){
+  document.querySelectorAll('.pnl').forEach(function(p){p.classList.remove('on');});
+  var p=document.getElementById('pnl-'+id);
+  if(p) p.classList.add('on');
+  document.querySelectorAll('.ni').forEach(function(n){n.classList.remove('on');});
+  if(el) el.classList.add('on');
+  else {var ni=document.getElementById('ni-'+id);if(ni)ni.classList.add('on');}
+  var ts={home:'Басты бет',course:'Пәндерім',fb:'Кері байланыс',exam:'Тест / Емтихан',ach:'Жетістіктер',cert:'Сертификат',teach:'Менің сабақтарым',adm:'Әкімші панелі',studs:'Студенттер',notif:'Хабарламалар'};
+  var tt=document.getElementById('TB-T');
+  if(tt) tt.textContent=ts[id]||id;
+  // Lazy build
+  if(id==='exam') buildExamList();
+  if(id==='ach') buildAch();
+  if(id==='cert') buildCert();
+  document.getElementById('SB')&&document.getElementById('SB').classList.remove('open');
+}
+
+function toggleSB(){var sb=document.getElementById('SB');if(sb)sb.classList.toggle('open');}
+
+// ═══════ SCROLL NAV ═══════
+function scrollToSec(id){
+  var el=document.getElementById(id);
+  if(!el) return;
+  var top=el.getBoundingClientRect().top+window.pageYOffset-72;
+  window.scrollTo({top:top,behavior:'smooth'});
+  // update active
+  var ids=['sec-prev','sec-feat','sec-subj','sec-how'];
+  var idx=ids.indexOf(id);
+  for(var i=0;i<4;i++){
+    var a=document.getElementById('nl-'+i);
+    if(a) a.classList.toggle('act',i===idx);
+  }
+  // flash
+  el.style.outline='3px solid rgba(79,110,247,.3)';
+  el.style.outlineOffset='4px';
+  el.style.borderRadius='12px';
+  setTimeout(function(){el.style.outline='';el.style.outlineOffset='';},1200);
+}
+
+window.addEventListener('scroll',function(){
+  if(CU) return;
+  var ids=['sec-prev','sec-feat','sec-subj','sec-how'];
+  var sy=window.pageYOffset+90;
+  var cur=-1;
+  for(var i=0;i<ids.length;i++){var e=document.getElementById(ids[i]);if(e&&e.offsetTop<=sy)cur=i;}
+  for(var i=0;i<4;i++){var a=document.getElementById('nl-'+i);if(a)a.classList.toggle('act',i===cur);}
+});
+
+// ═══════ COURSE ═══════
+function buildCourse(){
+  var sb=document.getElementById('CS-SB');
+  if(!sb) return;
+  var u=CU;
+  var subjs=u.subj==='web'?[{k:'web',n:'🌐 WEB Бағдарламалау',ts:WT}]:
+            u.subj==='info'?[{k:'info',n:'💻 Информатика',ts:IT}]:
+            [{k:'web',n:'🌐 WEB Бағдарламалау',ts:WT},{k:'info',n:'💻 Информатика',ts:IT}];
+  var h='';
+  subjs.forEach(function(s){
+    h+='<div class="cs-hd">'+s.n+'</div>';
+    s.ts.forEach(function(tp,ti){
+      var ls=LESSONS.filter(function(l){return l.subj===s.k&&l.top===ti+1;});
+      if(!ls.length&&u.role==='student') return;
+      var allD=ls.length>0&&ls.every(function(l){return DONE.has(l.id);});
+      h+='<div class="tg"><div class="tgh" onclick="togT(this)"><div class="tg-n '+(allD?'done':'')+'">'+( ti+1)+'</div><span style="flex:1;font-size:12px">'+tp+'</span><span class="tg-arr">▼</span></div><div class="lis">';
+      if(!ls.length){h+='<div style="padding:9px;font-size:11px;color:#8b93b5">Сабақ жоқ — оқытушы қосады</div>';}
+      ls.forEach(function(l){
+        var ic={video:'▶',lecture:'📖',task:'📝'};
+        var isDone=DONE.has(l.id);
+        h+='<div class="li '+(isDone?'done':'')+(l._cur?' cur':'')+'" onclick="openLesson('+l.id+')">'
+          +'<span style="font-size:11px;width:15px;text-align:center;flex-shrink:0">'+(isDone?'✅':ic[l.type]||'•')+'</span>'
+          +'<span style="flex:1">'+l.title+'</span>'
+          +'<span style="font-size:10px;background:#eef0fb;color:#8b93b5;padding:2px 6px;border-radius:5px;font-weight:700">'+(l.type==='video'?'Видео':l.type==='lecture'?'Лекция':'Тапсырма')+'</span>'
+          +'</div>';
+      });
+      h+='</div></div>';
+    });
+  });
+  sb.innerHTML=h;
+}
+
+function togT(el){el.classList.toggle('open');el.nextElementSibling.classList.toggle('open');}
+
+function openLesson(id){
+  var l=null;
+  for(var i=0;i<LESSONS.length;i++){if(LESSONS[i].id===id){l=LESSONS[i];break;}}
+  if(!l) return;
+  var tn=(l.subj==='web'?WT:IT)[l.top-1]||'Тақырып';
+  var sn=l.subj==='web'?'WEB Бағдарламалау':'Информатика';
+  var tb=l.type==='video'?'ltv':l.type==='lecture'?'ltl':'ltt';
+  var tlbl=l.type==='video'?'🎬 Видео':l.type==='lecture'?'📖 Лекция':'📝 Тапсырма';
+  var body='';
+  if(l.type==='video'){
+    var emb=l.url?getYT(l.url):'';
+    body='<div class="vbox" id="VBOX">'+(emb?'<iframe src="'+emb+'" allowfullscreen></iframe>':'<div class="vp"><div class="plc" onclick="">▶</div><p style="font-size:13px;margin-top:8px">'+(l.desc||'Видео сілтемесін қосыңыз')+'</p></div>')+'</div>'
+        +'<div class="urow"><input id="VU" placeholder="YouTube сілтемесін қосыңыз..." value="'+(l.url||'')+'"><button class="btn btn-blue btn-sm" onclick="applyVU('+id+')">Жүктеу</button>'+(l.url?'<button class="btn btn-out btn-sm" onclick="window.open(\''+l.url+'\',\'_blank\')">Ашу ↗</button>':'')+'</div>'
+        +'<p style="font-size:15px;color:#4b5575;line-height:1.75">'+(l.desc||'')+'</p>';
+  } else if(l.type==='lecture'){
+    body='<div class="lec">'+l.content+'</div>';
+  } else {
+    body=buildTask(l);
+  }
+  var prev=null,next=null;
+  for(var i=0;i<LESSONS.length;i++){
+    if(LESSONS[i].id===id-1) prev=LESSONS[i];
+    if(LESSONS[i].id===id+1) next=LESSONS[i];
+  }
+  var cm=document.getElementById('CS-MAIN');
+  if(!cm) return;
+  cm.innerHTML='<div class="lhd">'
+    +'<div class="lhd-bc">'+sn+' → Тақырып '+l.top+': <span>'+tn+'</span></div>'
+    +'<h1>'+l.title+'</h1>'
+    +'<div class="lhd-m"><span class="ltag '+tb+'">'+tlbl+'</span><span>👤 '+(l.teacher||'Оқытушы')+'</span></div>'
+    +'</div>'+body
+    +'<div class="lnav">'
+    +'<button class="bn bn-p" '+(prev?'':'disabled style="opacity:.3;cursor:default"')+' onclick="'+(prev?'openLesson('+prev.id+')':'')+'">← Алдыңғы</button>'
+    +'<button class="bn bn-n" onclick="markDone('+id+','+(next?next.id:'null')+')">Аяқтап өту →</button>'
+    +'</div>';
+  // Update sidebar cur
+  document.querySelectorAll('.li').forEach(function(li){
+    var oid=parseInt((li.getAttribute('onclick')||'').replace(/\D/g,''));
+    li.classList.toggle('cur',oid===id);
+  });
+}
+
+function buildTask(l){
+  if(l.ttype==='code'){
+    return '<div class="tbox">'
+      +'<div class="tq">'+l.q+'</div>'
+      +'<div class="td">'+(l.tdesc||'')+'</div>'
+      +'<div class="ced" id="CED">'
+      +'<div class="cedh"><span class="cedl">CODE EDITOR</span><div class="cedd"><div class="cdot" style="background:#ef4444"></div><div class="cdot" style="background:#f59e0b"></div><div class="cdot" style="background:#22c55e"></div></div></div>'
+      +'<textarea class="cedta" id="CODE-IN" placeholder="// Кодыңызды осында жазыңыз..." spellcheck="false"></textarea>'
+      +'</div>'
+      +'<div class="res" id="C-RES"></div>'
+      +'<div style="display:flex;gap:10px">'
+      +'<button class="btn btn-blue btn-sm" onclick="chkCode('+l.id+',\''+l.ans+'\')">▶ Тексеру</button>'
+      +'<button class="btn btn-out btn-sm" onclick="showHint(\'Жауапта: '+l.ans+'\')">💡 Кеңес</button>'
+      +'</div></div>';
+  } else if(l.ttype==='quiz'){
+    var opts=l.opts||['А нұсқа','Б нұсқа','В нұсқа','Г нұсқа'];
+    var ans=l.ans||opts[0];
+    var html='<div class="tbox"><div class="tq">'+l.q+'</div><div class="td">'+(l.tdesc||'')+'</div>';
+    var letters=['А','Б','В','Г'];
+    for(var i=0;i<opts.length;i++){
+      html+='<div class="qopt" onclick="chkQuiz(this,\''+opts[i]+'\',\''+ans+'\')"><div class="ql">'+letters[i]+'</div>'+opts[i]+'</div>';
+    }
+    html+='<div class="res" id="C-RES"></div></div>';
+    return html;
+  } else if(l.ttype==='ar'){
+    return '<div class="tbox"><div class="tq">🥽 '+l.q+'</div><div class="td">'+(l.tdesc||'')+'</div>'
+      +'<div style="background:linear-gradient(135deg,#dcfce7,#cffafe);border:1px solid #86efac;border-radius:var(--rl);padding:26px;text-align:center;margin-bottom:14px">'
+      +'<div style="font-size:48px;margin-bottom:12px">🥽</div>'
+      +'<h3 style="font-size:15px;font-weight:900;color:#065f46;margin-bottom:7px">AR Blippar Тапсырма</h3>'
+      +'<p style="font-size:13px;color:#047857;margin-bottom:15px">Blippar платформасына өтіңіз</p>'
+      +'<a href="'+(l.arlink||'#')+'" target="_blank" class="btn btn-blue btn-sm" style="text-decoration:none">🚀 AR тапсырмасына өту →</a>'
+      +'</div>'
+      +'<button class="btn btn-green btn-sm" onclick="markDone('+l.id+',null);toast(\'✅ AR тапсырма орындалды! +100 ұпай\',\'tok\')">✅ Орындадым</button>'
+      +'</div>';
+  } else {
+    return '<div class="tbox"><div class="tq">'+l.q+'</div><div class="td">'+(l.tdesc||'')+'</div>'
+      +'<div class="fg"><input type="text" id="TXT-ANS" placeholder="Жауабыңызды жазыңыз..." style="width:100%;padding:10px 13px;background:#f5f7ff;border:1.5px solid #e2e6f3;border-radius:10px;color:#1a1f3c;font-family:inherit;font-size:14px;outline:none"></div>'
+      +'<div class="res" id="C-RES"></div>'
+      +'<button class="btn btn-blue btn-sm" onclick="chkTxt('+l.id+',\''+l.ans+'\')">Тексеру →</button>'
+      +'</div>';
+  }
+}
+
+function getYT(url){var id=url.split('v=')[1]||url.split('/').pop();if(id&&id.indexOf('&')>=0)id=id.split('&')[0];return id?'https://www.youtube.com/embed/'+id:'';}
+function applyVU(lid){
+  var url=document.getElementById('VU').value;
+  for(var i=0;i<LESSONS.length;i++){if(LESSONS[i].id===lid)LESSONS[i].url=url;}
+  var emb=getYT(url);
+  var box=document.getElementById('VBOX');
+  if(box&&emb)box.innerHTML='<iframe src="'+emb+'" allowfullscreen style="width:100%;height:100%;border:none"></iframe>';
+  toast('✅ Видео жүктелді','tok');
+}
+function chkCode(id,ans){
+  var code=document.getElementById('CODE-IN');
+  var res=document.getElementById('C-RES');
+  var ced=document.getElementById('CED');
+  if(!code||!res) return;
+  var v=code.value.trim();
+  if(!v){toast('⚠️ Код жазыңыз','ter');return;}
+  if(v.toLowerCase().indexOf(ans.toLowerCase())>=0){
+    res.className='res ok';res.innerHTML='✅ Дұрыс! Тамаша нәтиже!';
+    if(ced)ced.className='ced ok';
+    setTimeout(function(){markDone(id,null);toast('🎉 +100 ұпай','tok');},800);
+  } else {
+    res.className='res er';res.innerHTML='❌ Қате. Тағы тырысыңыз.';
+    if(ced)ced.className='ced er';
+    setTimeout(function(){if(ced)ced.className='ced';res.className='res';},2500);
+  }
+}
+function chkQuiz(el,val,ans){
+  document.querySelectorAll('.qopt').forEach(function(o){o.classList.remove('ch','ok','er');});
+  var res=document.getElementById('C-RES');
+  if(val===ans){el.classList.add('ok');if(res){res.className='res ok';res.innerHTML='✅ Дұрыс жауап!';}setTimeout(function(){toast('🎉 +100 ұпай','tok');},600);}
+  else{el.classList.add('er');if(res){res.className='res er';res.innerHTML='❌ Дұрыс емес.';}}
+}
+function chkTxt(id,ans){
+  var inp=document.getElementById('TXT-ANS');
+  var res=document.getElementById('C-RES');
+  if(!inp) return;
+  if(inp.value.trim().toLowerCase().indexOf(ans.toLowerCase())>=0){
+    if(res){res.className='res ok';res.innerHTML='✅ Дұрыс!';}
+    setTimeout(function(){markDone(id,null);toast('🎉 Орындалды!','tok');},600);
+  } else {if(res){res.className='res er';res.innerHTML='❌ Қате.';}}
+}
+function showHint(h){var r=document.getElementById('C-RES');if(r){r.className='res hi';r.innerHTML='💡 '+h;}}
+function markDone(id,nextId){
+  if(id) DONE.add(id);
+  buildCourse();
+  if(nextId){setTimeout(function(){openLesson(nextId);},300);}
+  else if(id){
+    var cm=document.getElementById('CS-MAIN');
+    if(cm)cm.innerHTML='<div style="text-align:center;padding:72px 32px"><div style="font-size:64px;margin-bottom:18px">🎉</div><h2 style="font-size:24px;font-weight:900;margin-bottom:9px">Тақырып аяқталды!</h2><p style="color:#4b5575;font-size:14px">Сол жақтан келесі тақырыпты таңдаңыз</p></div>';
+  }
+}
+
+// ═══════ FEEDBACK ═══════
+var FB_STAR=0;
+function setStar(n){FB_STAR=n;document.querySelectorAll('#STARS .st').forEach(function(s,i){s.classList.toggle('on',i<n);});}
+function sendFb(){
+  var msg=document.getElementById('FB-MSG');
+  if(!msg||!msg.value.trim()){toast('⚠️ Хабарлама жазыңыз','ter');return;}
+  FEEDBACK.unshift({id:Date.now(),from:CU.name,time:'Дәл қазір',subj:document.getElementById('FB-SJ').value,msg:msg.value.trim(),rating:FB_STAR,reply:''});
+  msg.value='';FB_STAR=0;setStar(0);
+  buildFb();buildAdmin();toast('✅ Пікір жіберілді','tok');
+}
+function buildFb(){
+  var el=document.getElementById('FB-LIST');if(!el)return;
+  el.innerHTML=FEEDBACK.map(function(f){
+    return '<div class="fbi">'
+      +'<div class="fbi-h"><div class="fbi-fr"><div class="mav" style="background:'+('4f6ef7')+'">'+f.from[0]+'</div>'+f.from+'</div><div class="fbi-tm">'+f.time+(f.rating?' · '+'⭐'.repeat(f.rating):'')+'</div></div>'
+      +'<div style="font-size:11px;color:#8b93b5;margin-bottom:7px;font-weight:600">'+f.subj+'</div>'
+      +'<div class="fbi-tx">'+f.msg+'</div>'
+      +(f.reply?'<div class="fbi-rep">💬 Оқытушы: '+f.reply+'</div>':'')
+      +((CU&&(CU.role==='teacher'||CU.role==='admin')&&!f.reply)?
+        '<button class="btn btn-out btn-sm" style="margin-top:9px" onclick="togRF('+f.id+')">Жауап беру</button>'
+        +'<div class="repf" id="RF-'+f.id+'"><textarea placeholder="Жауабыңызды жазыңыз..."></textarea><button class="btn btn-blue btn-sm" style="margin-top:7px" onclick="sendRep('+f.id+')">Жіберу</button></div>':
+        '')
+      +'</div>';
+  }).join('');
+}
+function togRF(id){var el=document.getElementById('RF-'+id);if(el)el.classList.toggle('on');}
+function sendRep(id){
+  var f=null;for(var i=0;i<FEEDBACK.length;i++){if(FEEDBACK[i].id===id){f=FEEDBACK[i];break;}}
+  var form=document.getElementById('RF-'+id);
+  var ta=form&&form.querySelector('textarea');
+  if(f&&ta&&ta.value.trim()){f.reply=ta.value.trim();buildFb();buildAdmin();toast('✅ Жауап жіберілді','tok');}
+}
+
+// ═══════ TEACHER ═══════
+function tToggle(){
+  var t=document.getElementById('T-TP').value;
+  document.getElementById('TF-V').style.display=t==='video'?'block':'none';
+  document.getElementById('TF-L').style.display=t==='lecture'?'block':'none';
+  document.getElementById('TF-T').style.display=t==='task'?'block':'none';
+}
+function addLesson(){
+  var sj=document.getElementById('T-SJ').value;
+  var tn=parseInt(document.getElementById('T-TN').value);
+  var tl=document.getElementById('T-TL').value.trim();
+  var tp=document.getElementById('T-TP').value;
+  if(!tl){toast('⚠️ Сабақ атауын жазыңыз','ter');return;}
+  var nl={id:Date.now(),subj:sj,top:tn,type:tp,title:tl,teacher:CU.name};
+  if(tp==='video'){nl.url=document.getElementById('T-VU').value;nl.desc=document.getElementById('T-VD').value;}
+  else if(tp==='lecture'){nl.content=document.getElementById('T-LT').value||'Лекция мазмұны...';}
+  else{nl.q=document.getElementById('T-TQ').value;nl.tdesc=document.getElementById('T-TD').value;nl.ttype=document.getElementById('T-TT').value;nl.ans=document.getElementById('T-TA').value;}
+  LESSONS.push(nl);buildTeacher();buildCourse();toast('✅ Сабақ қосылды!','tok');
+  document.getElementById('T-TL').value='';
+}
+function buildTeacher(){
+  var ml=document.getElementById('MY-LS');if(!ml)return;
+  var mine=LESSONS.filter(function(l){return l.teacher===CU.name||CU.role==='admin';});
+  var ics={video:'🎬',lecture:'📖',task:'📝'};
+  var bgs={video:'#eef0ff',lecture:'#dcfce7',task:'#fef9c3'};
+  ml.innerHTML=mine.length?mine.map(function(l){
+    return '<div class="mli"><div class="mli-ic" style="background:'+(bgs[l.type]||'#f5f7ff')+'">'+(ics[l.type]||'•')+'</div>'
+      +'<div class="mli-info"><h4>'+l.title+'</h4><p>'+(l.subj==='web'?'WEB':'Информатика')+' • Тақырып '+l.top+' • '+(l.type==='video'?'Видео':l.type==='lecture'?'Лекция':'Тапсырма')+'</p></div>'
+      +'<button class="del-btn" onclick="delL('+l.id+')">🗑</button></div>';
+  }).join(''):'<div style="text-align:center;padding:32px;color:#8b93b5">Сабақ жоқ. Жоғарыдан қосыңыз.</div>';
+}
+function delL(id){LESSONS=LESSONS.filter(function(l){return l.id!==id;});buildTeacher();buildCourse();toast('🗑 Өшірілді','tin');}
+
+// ═══════ ADMIN ═══════
+function aTab(t,el){
+  ['users','pend','afb'].forEach(function(x){document.getElementById('AT-'+x.toUpperCase()).style.display=x===t?'':'none';});
+  document.querySelectorAll('.atb').forEach(function(a){a.classList.remove('on');});
+  if(el)el.classList.add('on');
+}
+function buildAdmin(){
+  var tb=document.getElementById('ADM-TB');if(!tb)return;
+  var rn={student:'Студент',teacher:'Оқытушы',admin:'Әкімші'};
+  var sn={web:'WEB',info:'Информатика',both:'Екеуі'};
+  tb.innerHTML=USERS.map(function(u){
+    return '<tr><td><div class="snm"><div class="mav" style="background:'+(u.color||'#4f6ef7')+'">'+u.name[0]+'</div><div><div style="font-weight:700">'+u.name+'</div><div style="font-size:11px;color:#8b93b5">'+u.em+'</div></div></div></td>'
+      +'<td>'+(rn[u.role]||u.role)+'</td><td>'+(sn[u.subj]||'-')+'</td>'
+      +'<td><div style="display:flex;align-items:center;gap:7px"><div class="pb" style="width:66px"><div class="pf pf-b" style="width:'+Math.round((u.prog/15)*100)+'%"></div></div><span style="font-size:11px">'+u.prog+'/15</span></div></td>'
+      +'<td><span class="bs bs-ok">Белсенді</span></td>'
+      +'<td><button class="del-btn" onclick="rmUser('+u.id+')">Өшіру</button></td></tr>';
+  }).join('');
+  // Pending
+  var pl=document.getElementById('PEND-LIST');
+  var pc=document.getElementById('PC');
+  if(pc)pc.textContent=PENDING.length||'';
+  if(pl)pl.innerHTML=PENDING.length?PENDING.map(function(p){
+    return '<div class="pcard" id="PC-'+p.id+'"><h4>'+p.name+'</h4>'
+      +'<p style="font-size:13px;color:#4b5575;margin-bottom:3px">📧 '+p.em+'</p>'
+      +(p.msg?'<p style="font-size:13px;color:#4b5575;margin-bottom:3px">💬 '+p.msg+'</p>':'')
+      +'<div class="pcard-m">🗓 '+p.date+' · '+(p.role==='student'?'👨‍🎓 Студент':'👩‍🏫 Оқытушы')+'</div>'
+      +'<div class="pact"><button class="appr" onclick="approvP('+p.id+')">✅ Растау және тіркеу</button><button class="rej" onclick="rejP('+p.id+')">❌ Қабылдамау</button></div>'
+      +'<div class="cred-box" id="CB-'+p.id+'"></div>'
+      +'</div>';
+  }).join(''):'<div style="text-align:center;padding:32px;color:#8b93b5"><div style="font-size:36px;margin-bottom:10px">📭</div><p>Тіркелу сұраулары жоқ</p></div>';
+  // Feedback
+  var af=document.getElementById('ADM-FB');
+  if(af)af.innerHTML=FEEDBACK.map(function(f){
+    return '<div class="fbi"><div class="fbi-h"><div class="fbi-fr">'+f.from+' — <span style="color:#4f6ef7;font-size:12px">'+f.subj+'</span></div><div class="fbi-tm">'+f.time+'</div></div>'
+      +'<div class="fbi-tx">'+f.msg+'</div>'
+      +(f.reply?'<div class="fbi-rep">Жауап: '+f.reply+'</div>':
+        '<div style="display:flex;gap:7px;margin-top:10px"><input id="AR-'+f.id+'" placeholder="Жауап..." style="flex:1;padding:8px 12px;background:#f5f7ff;border:1.5px solid #e2e6f3;border-radius:9px;color:#1a1f3c;font-family:inherit;font-size:13px;outline:none">'
+        +'<button class="btn btn-blue btn-sm" onclick="aRep('+f.id+')">Жіберу</button></div>')
+      +'</div>';
+  }).join('');
+}
+function aRep(id){
+  var f=null;for(var i=0;i<FEEDBACK.length;i++){if(FEEDBACK[i].id===id){f=FEEDBACK[i];break;}}
+  var v=document.getElementById('AR-'+id);
+  if(f&&v&&v.value.trim()){f.reply=v.value.trim();buildAdmin();buildFb();toast('✅ Жауап жіберілді','tok');}
+}
+function rmUser(id){if(!confirm('Өшіресіз бе?'))return;USERS=USERS.filter(function(u){return u.id!==id;});buildAdmin();buildStuds();toast('🗑 Өшірілді','tin');}
+function approvP(id){
+  var p=null;for(var i=0;i<PENDING.length;i++){if(PENDING[i].id===id){p=PENDING[i];break;}}
+  if(!p)return;
+  var pw='edual'+Math.floor(1000+Math.random()*9000);
+  var colors=['#4f6ef7','#6366f1','#7c3aed','#f97316','#0ea5e9'];
+  USERS.push({id:Date.now(),name:p.name,em:p.em,pw:pw,role:p.role,subj:'both',prog:0,tasks:0,pts:0,color:colors[Math.floor(Math.random()*colors.length)]});
+  PENDING=PENDING.filter(function(x){return x.id!==id;});
+  buildAdmin();buildStuds();
+  var cb=document.getElementById('CB-'+id);
+  if(cb){cb.className='cred-box on';cb.innerHTML='<div style="font-weight:800;color:#22c55e;margin-bottom:6px">✅ Тіркелу сәтті!</div><strong>Email: '+p.em+'</strong><br><strong>Пароль: '+pw+'</strong><br><span style="font-size:11px;color:#8b93b5">Осы деректерді студентке жіберіңіз</span><br><button onclick="(function(){navigator.clipboard&&navigator.clipboard.writeText(\'Email: '+p.em+'\\nПароль: '+pw+'\').then(function(){toast(\'✅ Көшірілді\',\'tok\');}).catch(function(){});})();return false" class="copy-btn" style="margin-top:7px">📋 Копия</button>';}
+  toast('✅ '+p.name+' тіркелді! Пароль: '+pw,'tok');
+}
+function rejP(id){var p=null;for(var i=0;i<PENDING.length;i++){if(PENDING[i].id===id){p=PENDING[i];break;}}if(p&&confirm(p.name+' сұрауын қабылдамайсыз ба?')){PENDING=PENDING.filter(function(x){return x.id!==id;});buildAdmin();toast('❌ Қабылданбады','tin');}}
+
+// ═══════ STUDENTS ═══════
+function buildStuds(){
+  var tb=document.getElementById('STUD-TB');if(!tb)return;
+  var sn={web:'WEB',info:'Информатика',both:'Екеуі де'};
+  tb.innerHTML=USERS.filter(function(u){return u.role==='student';}).map(function(u){
+    return '<tr><td><div class="snm"><div class="mav" style="background:'+u.color+'">'+u.name[0]+'</div><div><div style="font-weight:700">'+u.name+'</div><div style="font-size:11px;color:#8b93b5">'+u.em+'</div></div></div></td>'
+      +'<td>'+(sn[u.subj]||'-')+'</td>'
+      +'<td><div style="display:flex;align-items:center;gap:7px"><div class="pb" style="width:66px"><div class="pf pf-b" style="width:'+Math.round((u.prog/15)*100)+'%"></div></div><span style="font-size:11px">'+u.prog+'/15</span></div></td>'
+      +'<td style="font-weight:700">'+u.tasks+'/30</td>'
+      +'<td style="font-weight:900;color:#f59e0b">'+u.pts+'</td>'
+      +'<td><span class="bs bs-ok">Белсенді</span></td></tr>';
+  }).join('');
+}
+
+// ═══════ EXAM ═══════
+function buildExamList(){
+  var el=document.getElementById('EXAM-LIST');if(!el)return;
+  var u=CU;
+  var exams=EXAM_BANK.filter(function(e){return u.subj==='both'||e.subj===u.subj;});
+  el.innerHTML=exams.map(function(ex){
+    var done=DONE_EXAMS[ex.id];
+    return '<div class="excard" onclick="startExam('+ex.id+')">'
+      +'<div class="ex-ic" style="background:'+ex.bg+'">'+ex.icon+'</div>'
+      +'<div class="ex-info"><h3>'+ex.title+'</h3><p>'+ex.desc+'</p>'
+      +'<div class="ex-tags"><span class="etag et-b">⏱ '+ex.time/60+' мин</span><span class="etag et-g">❓ '+ex.qs.length+' сұрақ</span><span class="etag et-y">✅ '+ex.pass+'%</span></div>'
+      +'</div>'
+      +'<div class="ex-sc">'+(done?'<div class="sn" style="color:'+(done.pct>=ex.pass?'#22c55e':'#ef4444')+'">'+done.pct+'%</div><div class="sl">'+(done.pct>=ex.pass?'✅ Өтті':'❌ Өтпеді')+'</div>':'<button class="btn btn-blue btn-sm">Бастау →</button>')+'</div>'
+      +'</div>';
+  }).join('');
+}
+
+function startExam(id){
+  var ex=null;for(var i=0;i<EXAM_BANK.length;i++){if(EXAM_BANK[i].id===id){ex=EXAM_BANK[i];break;}}
+  if(!ex)return;
+  EXAM_CUR=ex;EXAM_ANS=new Array(ex.qs.length).fill(null);EXAM_LEFT=ex.time;
+  document.getElementById('EXAM-LIST-WRAP').style.display='none';
+  document.getElementById('EXAM-RUN').style.display='block';
+  showExQ(0);
+  if(EXAM_TMR)clearInterval(EXAM_TMR);
+  EXAM_TMR=setInterval(function(){
+    EXAM_LEFT--;
+    var td=document.getElementById('ET');
+    if(td){var m=Math.floor(EXAM_LEFT/60);var s=EXAM_LEFT%60;td.textContent=m+':'+(s<10?'0':'')+s;if(EXAM_LEFT<=60)td.style.color='#ef4444';}
+    if(EXAM_LEFT<=0){clearInterval(EXAM_TMR);finishExam();}
+  },1000);
+}
+
+function showExQ(idx){
+  var ex=EXAM_CUR;if(!ex)return;
+  var q=ex.qs[idx];
+  var pct=Math.round(idx/ex.qs.length*100);
+  var m=Math.floor(EXAM_LEFT/60);var s=EXAM_LEFT%60;
+  var run=document.getElementById('EXAM-RUN');
+  run.innerHTML='<div class="eprog"><div class="ep-q">Сұрақ '+(idx+1)+' / '+ex.qs.length+'</div><div class="ep-bar"><div class="ep-fill" style="width:'+pct+'%"></div></div><div class="ep-timer" id="ET">'+m+':'+(s<10?'0':'')+s+'</div></div>'
+    +'<div style="font-size:13px;font-weight:700;color:#8b93b5;margin-bottom:14px">'+ex.title+'</div>'
+    +'<div class="exqbox"><div class="eqn">СҰРАҚ '+(idx+1)+'</div><div class="eqt">'+q.q+'</div>'
+    +q.opts.map(function(o,i){return '<div class="eqo '+(EXAM_ANS[idx]===i?'ch':'')+'" onclick="selAns('+idx+','+i+')"><div class="eql">'+['А','Б','В','Г'][i]+'</div>'+o+'</div>';}).join('')
+    +'</div>'
+    +'<div style="display:flex;gap:10px;justify-content:space-between;align-items:center">'
+    +'<button class="btn btn-out btn-sm" onclick="exitExam()">← Шығу</button>'
+    +'<div style="display:flex;gap:9px">'
+    +(idx>0?'<button class="btn btn-out btn-sm" onclick="showExQ('+(idx-1)+')">← Алдыңғы</button>':'')
+    +(idx<ex.qs.length-1?'<button class="btn btn-blue btn-sm" onclick="showExQ('+(idx+1)+')">Келесі →</button>':'<button class="btn btn-green btn-sm" onclick="finishExam()">✅ Аяқтау</button>')
+    +'</div></div>';
+}
+
+function selAns(qi,oi){
+  EXAM_ANS[qi]=oi;
+  var run=document.getElementById('EXAM-RUN');
+  run.querySelectorAll('.eqo').forEach(function(el,i){el.classList.toggle('ch',i===oi);});
+}
+
+function finishExam(){
+  if(EXAM_TMR)clearInterval(EXAM_TMR);
+  var ex=EXAM_CUR;var correct=0;
+  ex.qs.forEach(function(q,i){if(EXAM_ANS[i]===q.ans)correct++;});
+  var pct=Math.round(correct/ex.qs.length*100);
+  var pass=pct>=ex.pass;
+  DONE_EXAMS[ex.id]={pct:pct,correct:correct,pass:pass};
+  if(pass){for(var i=0;i<ACHS.length;i++){if(ACHS[i].id==='a'+( ex.subj==='web'?4:5))ACHS[i].on=true;}}
+  if(pct===100){for(var i=0;i<ACHS.length;i++){if(ACHS[i].id==='a6')ACHS[i].on=true;}}
+  var run=document.getElementById('EXAM-RUN');
+  run.innerHTML='<div class="exres">'
+    +'<div class="er-circ '+(pass?'erc-ok':'erc-er')+'">'+pct+'%</div>'
+    +'<h2 style="font-size:22px;font-weight:900;margin-bottom:7px">'+(pass?'🎉 Сіз өттіңіз!':'😔 Өтпедіңіз')+'</h2>'
+    +'<p style="font-size:14px;color:#4b5575;margin-bottom:22px">'+(pass?'Керемет нәтиже! Білімді жалғастырыңыз.':'Тағы тырысыңыз — сіз жасай аласыз!')+'</p>'
+    +'<div class="er-stats"><div class="ers"><strong style="color:#22c55e">'+correct+'</strong><span>Дұрыс</span></div><div class="ers"><strong style="color:#ef4444">'+(ex.qs.length-correct)+'</strong><span>Қате</span></div><div class="ers"><strong style="color:#4f6ef7">'+pct+'%</strong><span>Нәтиже</span></div></div>'
+    +(pass?'<div style="background:#dcfce7;border:1px solid #86efac;border-radius:var(--r);padding:12px;font-size:13px;color:#166534;font-weight:700;margin-bottom:18px">🏅 Жетістік алдыңыз! Сертификат бетін тексеріңіз.</div>':'')
+    +'<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">'
+    +'<button class="btn btn-blue btn-sm" onclick="startExam('+ex.id+')">🔄 Қайта тапсыру</button>'
+    +'<button class="btn btn-out btn-sm" onclick="exitExam()">← Тесттерге</button>'
+    +(pass?'<button class="btn btn-sm" style="background:#dcfce7;border:1px solid #86efac;color:#166534;font-family:inherit;cursor:pointer;font-weight:700" onclick="gP(\'cert\')">📜 Сертификат →</button>':'')
+    +'</div></div>';
+  buildExamList();buildAch();
+}
+
+function exitExam(){
+  if(EXAM_TMR)clearInterval(EXAM_TMR);EXAM_CUR=null;
+  document.getElementById('EXAM-LIST-WRAP').style.display='block';
+  document.getElementById('EXAM-RUN').style.display='none';
+  buildExamList();
+}
+
+// ═══════ ACHIEVEMENTS ═══════
+function buildAch(){
+  var w=document.getElementById('ACH-WRAP');if(!w)return;
+  var unlocked=ACHS.filter(function(a){return a.on;}).length;
+  var u=CU;
+  w.innerHTML='<div class="pts-banner"><div class="pb-l"><h3>🏅 Жетістіктер</h3><p>'+unlocked+'/'+ACHS.length+' жетістік алдыңыз</p></div><div style="text-align:right"><div class="pb-n">'+(u.pts||0)+'</div><div class="pb-s">Жинақталған ұпай</div></div></div>'
+    +'<div style="margin-bottom:18px;display:flex;align-items:center;gap:10px"><div style="flex:1;height:9px;background:#e2e6f3;border-radius:4px;overflow:hidden"><div style="height:100%;width:'+Math.round(unlocked/ACHS.length*100)+'%;background:linear-gradient(90deg,#4f6ef7,#6366f1);border-radius:4px"></div></div><span style="font-size:12px;font-weight:700;color:#8b93b5">'+Math.round(unlocked/ACHS.length*100)+'%</span></div>'
+    +'<div class="ach-grid">'+ACHS.map(function(a){
+      return '<div class="ach '+(a.on?'on':'off')+'">'
+        +'<div class="ach-em">'+a.em+'</div>'
+        +'<h4>'+a.title+'</h4>'
+        +'<p>'+a.desc+'</p>'
+        +'<span class="ach-tag '+(a.on?a.badge:'at-l')+'">'+(a.on?'Алынды':'Жабық')+'</span>'
+        +'</div>';
+    }).join('')+'</div>';
+}
+
+// ═══════ CERTIFICATE ═══════
+function buildCert(){
+  var w=document.getElementById('CERT-WRAP');if(!w)return;
+  var u=CU;
+  var hasCert=Object.keys(DONE_EXAMS).some(function(k){return DONE_EXAMS[k].pass;}) || u.prog>=11;
+  if(!hasCert){
+    w.innerHTML='<div class="cert-locked"><div style="font-size:56px;margin-bottom:16px">🔒</div><h3 style="font-size:19px;font-weight:900;margin-bottom:9px">Сертификат жабық</h3><p style="font-size:14px;color:#4b5575;margin-bottom:22px;max-width:380px;margin-left:auto;margin-right:auto">Сертификат алу үшін пәннің кемінде <strong>70%</strong>-ін аяқтаңыз немесе тест тапсырыңыз.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn btn-blue btn-sm" onclick="gP(\'course\')">📚 Оқуды жалғастыру</button><button class="btn btn-out btn-sm" onclick="gP(\'exam\')">📋 Тест тапсыру</button></div></div>';
+    return;
+  }
+  w.innerHTML='<div class="cert-card">'
+    +'<div class="cert-h"><h2>E-Dual.kz</h2><p>Білім беру платформасы сертификаты</p></div>'
+    +'<div class="cert-b"><div class="ct">Берілді:</div><div class="cn">'+u.name+'</div>'
+    +'<div style="font-size:15px;color:#4b5575;margin-bottom:10px">пән(-дері) бойынша оқуды сәтті аяқтағаны үшін:</div>'
+    +'<div style="display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-bottom:12px">'
+    +((u.subj==='web'||u.subj==='both')?'<span style="background:#eef0ff;border:1.5px solid #c5cbff;color:#4f6ef7;padding:6px 16px;border-radius:100px;font-size:13px;font-weight:800">🌐 WEB Бағдарламалау</span>':'')
+    +((u.subj==='info'||u.subj==='both')?'<span style="background:#f3e8ff;border:1.5px solid #ddd6fe;color:#7c3aed;padding:6px 16px;border-radius:100px;font-size:13px;font-weight:800">💻 Информатика</span>':'')
+    +'</div><p style="font-size:13px;color:#8b93b5">Берілген күн: '+new Date().toLocaleDateString('kk-KZ')+'</p></div>'
+    +'<div class="cert-f"><div class="cert-seal">🎓</div><div style="font-size:12px;color:#8b93b5;text-align:right"><strong style="display:block;font-size:13px;color:#1a1f3c;margin-bottom:2px">E-Dual.kz</strong>Астана, Қазақстан</div></div>'
+    +'</div>'
+    +'<div style="text-align:center;margin-top:18px"><button class="btn btn-blue" onclick="printCert()">🖨️ Басып шығару</button></div>';
+}
+function printCert(){
+  var c=document.querySelector('.cert-card');if(!c){toast('⚠️ Сертификат жоқ','ter');return;}
+  var w=window.open('','_blank');
+  w.document.write('<!DOCTYPE html><html><head><title>E-Dual.kz Сертификат</title><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:"Plus Jakarta Sans",sans-serif;background:#fff;padding:40px}.cert-card{max-width:680px;margin:0 auto;border:2px solid #fcd34d;border-radius:22px;overflow:hidden}.cert-h{background:linear-gradient(135deg,#4f6ef7,#6366f1);padding:26px 36px;text-align:center}.cert-h h2{font-size:26px;font-weight:900;color:#fff;font-family:"Nunito",sans-serif;margin-bottom:4px}.cert-h p{color:rgba(255,255,255,.7);font-size:14px}.cert-b{padding:32px 36px;text-align:center;background:linear-gradient(135deg,#fffbeb,#fef9c3)}.cert-f{padding:18px 36px;border-top:1px solid #fcd34d;display:flex;align-items:center;justify-content:space-between;background:rgba(251,191,36,.05)}@media print{body{padding:0}}</style></head><body>'+c.outerHTML+'</body></html>');
+  w.document.close();setTimeout(function(){w.print();},600);
+}
+
+// ═══════ NOTIFS ═══════
+function buildNotifs(){
+  var nl=document.getElementById('NOTIF-LIST');if(!nl)return;
+  nl.innerHTML=NOTIFS.map(function(n){
+    return '<div class="ni2 '+(n.r?'r':'u')+'">'
+      +'<div class="nd"></div>'
+      +'<div class="nt"><strong>'+n.txt+'</strong><p>'+n.det+'</p></div>'
+      +'<div class="ntm">'+n.time+'</div>'
+      +'</div>';
+  }).join('');
+}
+
+// ═══════ UTILS ═══════
+function showErr(el,msg){if(el){el.textContent=msg;el.style.display='block';}}
+function toast(msg,cls){
+  var t=document.getElementById('TOAST');
+  t.textContent=msg;t.className='toast '+cls;t.style.display='block';
+  setTimeout(function(){t.style.display='none';},4000);
+}
+
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){hideLogin();hideReq();hideInv();}
+});
+
+// Init topic select
+(function(){
+  var tn=document.getElementById('T-TN');
+  if(tn){for(var i=1;i<=15;i++){var o=document.createElement('option');o.value=i;o.textContent='Тақырып '+i;tn.appendChild(o);}}
+})();
+</script>
+</body>
+</html>
